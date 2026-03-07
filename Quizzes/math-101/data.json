@@ -4,25 +4,38 @@
         "endpoint": "style.css"
     },
     "meta":{
-        "timer": false,
-        "pagination":{
-            "enabled": true,
-            "type": "nummerated"
+        "content": {
+            "timer": {
+                "enabled":true,
+                "class": null
+            },
+            "pagination":{
+                "enabled": true,
+                "type": "nummerated",
+                "class": null
+            },
+            "multiquestion": {
+                "enabled": false,
+                "skippable": false,
+                "backtrackable": true
+            }
         },
-        "multidisplay": false,
-        "score": { 
-            "enabled": true,
-            "value": 0
-        },
-        "weight": {
-            "enabled": false,
-            "axes": null
+        "data": {
+            "score": { 
+                "enabled": true,
+                "value": 0
+            },
+            "weight": {
+                "enabled": false,
+                "axes": null
+            }
         }
     },
     "questions": [
         {
             "text": {
                 "value": "What is 1 + 1?",
+                "hint": null,
                 "class": null
             },
             "options": {
@@ -30,6 +43,9 @@
                 "multiselect": false,
                 "render_type": "radio",
                 "class": null
+            },
+            "meta": {
+                "type": "boolean"
             }
         }
     ]
