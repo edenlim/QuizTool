@@ -14,6 +14,7 @@ export class QuizWidget {
         this.shadowRoot = this.mountElement.attachShadow({ mode: 'open' });
         this.score = null;
         this.axes = null;
+        this.currentQuestion = 0;
     }
 
     applyStyles(){
@@ -28,8 +29,9 @@ export class QuizWidget {
     }
 
     createQuestionElement(){
-        const question = createElement('p', {text: "Ni Hao", class: null});
-        return createElement('div', {children: [question], class: [...normalizeClass(), "quiz-question"]})
+        const currentQuestion = this.quizData.questions[this.currentQuestion];
+        const question = createElement('p', {text: currentQuestion.text.value});
+        return createElement('div', {children: [question], class: [...normalizeClass(currentQuestion.text.class), "quiz-question"]})
     }
 
     createQuizElements(){
