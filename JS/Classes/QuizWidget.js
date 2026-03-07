@@ -1,4 +1,5 @@
 import { Timer } from "./Timer.js";
+import { AnswersComponent } from "./AnswersComponent.js";
 import {
     createElement,
     normalizeClass,
@@ -14,7 +15,8 @@ export class QuizWidget {
         this.shadowRoot = this.mountElement.attachShadow({ mode: 'open' });
         this.score = null;
         this.axes = null;
-        this.currentQuestion = 0;
+        this.currentQuestionIndex = 0;
+        this.answers = [];
     }
 
     applyStyles(){
@@ -29,16 +31,33 @@ export class QuizWidget {
     }
 
     createQuestionElement(){
-        const currentQuestion = this.quizData.questions[this.currentQuestion];
-        const question = createElement('p', {text: currentQuestion.text.value});
-        return createElement('div', {children: [question], class: [...normalizeClass(currentQuestion.text.class), "quiz-question"]})
+        const currentQuestionIndex = this.quizData.questions[this.currentQuestionIndex];
+        const question = createElement('p', {text: currentQuestionIndex.question.value});
+        return createElement('div', {children: [question], class: [...normalizeClass(currentQuestionIndex.question.class), "quiz-question"]})
+    }
+
+    createAnswerElement(){
+        const answersData = this.quizData.questions[this.currentQuestionIndex].answers;
+        const answersComponent = new AnswersComponent(answersData, this.currentQuestionIndex);
+        this.answers.push(answersComponent)
+        const answerElements = answersComponent.render();
+
+        return createElement('div', {
+            children: answerElements,
+            class: [...normalizeClass(answersData.class), "quiz-answers"]
+        })
     }
 
     createQuizElements(){
         let timerElement = null;
 
         const questionElement = this.createQuestionElement();
+        const answerElement = this.createAnswerElement();
 
+        const button = createElement('button', {text:'Check selected answer'});
+        button.addEventListener('click', ()=>{
+            console.log(this.answers[this.currentQuestionIndex].selectedValues);
+        });
 
         if(this.quizData.meta.content.timer.enabled){
             const timer = new Timer(this.quizData.meta.content.timer);
@@ -46,7 +65,7 @@ export class QuizWidget {
             timer.run();
         }
 
-        const containerElement = createElement('div', {children: [questionElement, timerElement], class: null});
+        const containerElement = createElement('div', {children: [questionElement, answerElement, button, timerElement], class: null});
         this.shadowRoot.appendChild(containerElement);
     }
 

@@ -33,16 +33,34 @@
     },
     "questions": [
         {
-            "text": {
+            "question": {
                 "value": "What is 1 + 1?",
                 "hint": null,
                 "class": null
             },
-            "options": {
+            "answers": {
                 "value": [1, 10, 2, 200],
                 "multiselect": false,
                 "render_type": "radio",
+                "class": null,
+                "correct_answers": [2]
+            },
+            "meta": {
+                "type": "boolean"
+            }
+        },
+        {
+            "question": {
+                "value": "What is 5 + 5?",
+                "hint": null,
                 "class": null
+            },
+            "answers": {
+                "value": [1, 10, 2, 200],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": null,
+                "correct_answers": [10]
             },
             "meta": {
                 "type": "boolean"
