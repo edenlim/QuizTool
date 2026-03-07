@@ -1,0 +1,36 @@
+{
+    "custom_styling": {
+        "enabled": true,
+        "endpoint": "style.css"
+    },
+    "meta":{
+        "timer": false,
+        "pagination":{
+            "enabled": true,
+            "type": "nummerated"
+        },
+        "multidisplay": false,
+        "score": { 
+            "enabled": true,
+            "value": 0
+        },
+        "weight": {
+            "enabled": false,
+            "axes": null
+        }
+    },
+    "questions": [
+        {
+            "text": {
+                "value": "What is 1 + 1?",
+                "class": null
+            },
+            "options": {
+                "value": [1, 10, 2, 200],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": null
+            }
+        }
+    ]
+}
