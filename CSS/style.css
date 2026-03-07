@@ -3,5 +3,9 @@
 }
 
 html {
-    background: #666;
+    background: #999;
+}
+
+p, h1 {
+    color:red;
 }

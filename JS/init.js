@@ -1,8 +1,8 @@
 import { QuizScanner } from "./Classes/QuizScanner.js";
 window.QuizApp = {
     init: () => {
-        const scannerInstance = new QuizScanner();
-        scannerInstance.scanForWidgets();
+        const scanner = new QuizScanner();
+        scanner.scanForWidgets();
     }
 };
 
