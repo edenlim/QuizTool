@@ -2,13 +2,17 @@ import { createElement, normalizeClass } from "../general_functions.js";
 
 export class AnswersComponent {
     constructor(data, questionIndex) {
-        this.value = data.value;
+        this.value = data.value || [];
         this.multiselect = data.multiselect;
         this.render_type = data.render_type;
         this.class = data.class;
-        this.correct_answers = data.correct_answers ? data.correct_answers.map(String) : [];
-        this.questionIndex = questionIndex;
-        
+        const correct = data.correct_answers;
+        if (Array.isArray(correct)) {
+            this.correct_answers = correct.map(String);
+        } else {
+            this.correct_answers = !!correct; 
+        }
+        this.questionIndex = questionIndex;        
         this.inputs = [];
         this.cachedElements = null; 
     }
@@ -17,6 +21,10 @@ export class AnswersComponent {
         return this.inputs
             .filter(input => input.checked)
             .map(input => input.value);
+    }
+
+    isAnswered() {
+        return this.selectedValues.length > 0;
     }
 
     isCorrect() {

@@ -4,6 +4,7 @@
         "endpoint": "style.css"
     },
     "meta":{
+        "name": "math-101",
         "content": {
             "timer": {
                 "enabled":true,
