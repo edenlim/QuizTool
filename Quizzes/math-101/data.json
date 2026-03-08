@@ -22,8 +22,7 @@
         },
         "data": {
             "score": { 
-                "enabled": true,
-                "value": 0
+                "enabled": true
             },
             "weight": {
                 "enabled": false,
@@ -68,6 +67,19 @@
         }
     ],
     "results": {
-        
+        "heading": {
+            "class": null
+        },
+        "retry": {
+            "value": "Retry",
+            "enabled": true,
+            "class": null
+        },
+        "link": {
+            "enabled": true,
+            "value": "Click to go back",
+            "url": "./",
+            "class": null
+        }
     }
 }

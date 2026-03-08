@@ -10,8 +10,8 @@ export class NavigationButtonComponent {
         this.submittable = false;
     }
 
-    submit(){
-        console.log("Ends the quiz");
+    submit() {
+        this.widget.showResults();
     }
 
     update(currentIndex) {

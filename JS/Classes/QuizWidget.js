@@ -2,6 +2,7 @@ import { Timer } from "./Timer.js";
 import { AnswersComponent } from "./AnswersComponent.js";
 import { QuestionComponent } from "./QuestionComponent.js";
 import { NavigationButtonComponent } from "./NavigationButtonComponent.js";
+import { ResultsComponent } from "./ResultsComponent.js";
 import { createElement, normalizeClass, importStyle } from "../general_functions.js";
 
 export class QuizWidget {
@@ -91,6 +92,19 @@ export class QuizWidget {
         this.populateAnswersContainer(this._currentQuestionIndex);
     }
 
+    resetQuiz() {
+        this._currentQuestionIndex = 0;
+        this.answersCache = [];
+        this.render();
+    }
+
+    showResults() {
+        this.shadowRoot.innerHTML = '';
+        this.applyStyles();
+        const results = new ResultsComponent(this.quizData, this.answersCache, this);
+        this.shadowRoot.appendChild(results.render());
+    }
+
     // ----- QUESTION -----
     createQuestionElement() {
         this.questionComponent = new QuestionComponent(this.quizData.questions[this._currentQuestionIndex].question, this);
@@ -138,6 +152,8 @@ export class QuizWidget {
 
         return createElement('div', { children: [prevButton, nextButton], class: ["quiz-nav-buttons"] });
     }
+
+    
 
     // ----- INIT -----
     render() {
