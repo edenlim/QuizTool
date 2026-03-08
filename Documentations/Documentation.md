@@ -43,3 +43,7 @@ Results page:
 DLC:
 - Scoring base on timer
 - Time limit
+
+
+# LAZY LOADING
+The html only builds when needed to reduce memory garbage

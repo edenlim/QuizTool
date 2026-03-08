@@ -7,6 +7,11 @@ export class NavigationButtonComponent {
         this.widget = widget;
         this.skippable = skippable;
         this.button = null;
+        this.submittable = false;
+    }
+
+    submit(){
+        console.log("Ends the quiz");
     }
 
     update(currentIndex) {
@@ -14,6 +19,7 @@ export class NavigationButtonComponent {
 
         if (this.direction) {
             this.button.textContent = currentIndex === this.finalQuestionIndex ? "Submit" : "Next";
+            this.submittable = currentIndex === this.finalQuestionIndex;
         } else {
             if(this.button.textContent === "") this.button.textContent = "Previous";
             this.button.disabled = currentIndex === 0;
@@ -23,11 +29,14 @@ export class NavigationButtonComponent {
     navigate() {
         let newIndex;
         if (this.direction) {
+            if(this.submittable){
+                this.submit();
+                return;
+            }
             newIndex = Math.min(this.widget.currentQuestionIndex + 1, this.finalQuestionIndex);
         } else {
             newIndex = Math.max(this.widget.currentQuestionIndex - 1, 0);
         }
-        
         this.widget.currentQuestionIndex = newIndex;
     }
 

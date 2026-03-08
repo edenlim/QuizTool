@@ -9,11 +9,12 @@ export class QuestionComponent{
         this.hint = data.hint;
         this.class = data.class;
         this.widget = widget;
-        this.pElement = null
+        this.pElement = null;
+        this.element = null;
     }
 
-    updateQuestion(text){
-        this.pElement.textContent = text
+    update(text){
+        this.pElement.textContent = text;
     }
 
     render(){

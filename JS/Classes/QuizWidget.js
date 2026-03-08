@@ -18,14 +18,31 @@ export class QuizWidget {
         this.questionComponent = null;
         this.prevButtonComponent = null;
         this.nextButtonComponent = null;
+        this.answersCache = [];
+        this.answersContainer = null;
     }
-
+    // ----- GETTERS AND SETTERS -----
     get currentQuestionIndex() {
         return this._currentQuestionIndex;
     }
 
     set currentQuestionIndex(value) {
         if (this._currentQuestionIndex === value) return;
+
+        if (value > this._currentQuestionIndex) {
+            const isSkippable = this.quizData.meta.content.multiquestion.skippable;
+            const currentAnswerComp = this.getAnswerComponent(this._currentQuestionIndex);
+
+            if (!isSkippable) {
+                if (!currentAnswerComp.isCorrect()) {
+                    console.warn("You must answer correctly to proceed!");
+                    return; 
+                } else {
+                    currentAnswerComp.disable(); 
+                }
+            }
+        }
+
         this._currentQuestionIndex = value;
         
         this.prevButtonComponent.update(value);
@@ -33,6 +50,8 @@ export class QuizWidget {
         
         this.updateQuestionAndAnswersDOM();
     }
+
+    // ----- UTILITIES FUNCTIONS -----
 
     applyStyles() {
         importStyle("./CSS/quiz_default.css", this.shadowRoot);
@@ -43,34 +62,10 @@ export class QuizWidget {
         importStyle(`./Quizzes/${this.identifier}/${styling.endpoint}`, this.shadowRoot);
     }
 
-    createQuestionElement() {
-        this.questionComponent = new QuestionComponent(this.quizData.questions[this._currentQuestionIndex].question, this);
-        return this.questionComponent.render();
-    }
-
-    createAnswerElement() {
-        const answersData = this.quizData.questions[this._currentQuestionIndex].answers;
-        const answersComponent = new AnswersComponent(answersData, this._currentQuestionIndex);
-        this.answers.push(answersComponent);
-        const answerElements = answersComponent.render();
-
-        return createElement('div', {
-            children: answerElements,
-            class: [...normalizeClass(answersData.class), "quiz-answers"]
-        });
-    }
-
-    createNavigationButtons() {
-        const { _currentQuestionIndex, questionLength } = this;
-        const skippable = this.quizData.meta.content.multiquestion.skippable;
-
-        this.prevButtonComponent = new NavigationButtonComponent(false, questionLength - 1, skippable, this);
-        const prevButton = this.prevButtonComponent.render(_currentQuestionIndex);
-
-        this.nextButtonComponent = new NavigationButtonComponent(true, questionLength - 1, skippable, this);
-        const nextButton = this.nextButtonComponent.render(_currentQuestionIndex);
-
-        return createElement('div', { children: [prevButton, nextButton], class: ["quiz-nav-buttons"] });
+    trackMeta() {
+        const { meta } = this.quizData;
+        if (meta.data.score.enabled) this.score = 0;
+        if (meta.data.weight.enabled) this.axes = meta.weight.axes;
     }
 
     createQuizElements() {
@@ -91,14 +86,60 @@ export class QuizWidget {
     }
 
     updateQuestionAndAnswersDOM() {
+        const questionData = this.quizData.questions[this._currentQuestionIndex].question;
+        this.questionComponent.update(questionData.value);
+        this.populateAnswersContainer(this._currentQuestionIndex);
     }
 
-    trackMeta() {
-        const { meta } = this.quizData;
-        if (meta.data.score.enabled) this.score = 0;
-        if (meta.data.weight.enabled) this.axes = meta.weight.axes;
+    // ----- QUESTION -----
+    createQuestionElement() {
+        this.questionComponent = new QuestionComponent(this.quizData.questions[this._currentQuestionIndex].question, this);
+        return this.questionComponent.render();
     }
 
+    // ----- ANSWERS -----
+
+    createAnswerElement() {
+        this.answersContainer = createElement('div', { class: ["quiz-answers-container"] });
+        
+        this.populateAnswersContainer(this._currentQuestionIndex);
+        
+        return this.answersContainer;
+    }
+
+    populateAnswersContainer(index) {
+        this.answersContainer.innerHTML = '';
+        const currentAnswerComp = this.getAnswerComponent(index);
+        const answerElements = currentAnswerComp.render();
+        answerElements.forEach(el => this.answersContainer.appendChild(el));
+        const answersData = this.quizData.questions[index].answers;
+        this.answersContainer.className = ''; 
+        this.answersContainer.classList.add(...normalizeClass(answersData.class), "quiz-answers");
+    }
+
+    getAnswerComponent(index) {
+        if (!this.answersCache[index]) {
+            const answersData = this.quizData.questions[index].answers;
+            this.answersCache[index] = new AnswersComponent(answersData, index);
+        }
+        return this.answersCache[index];
+    }
+
+    // ----- NAVIGATION -----
+    createNavigationButtons() {
+        const { _currentQuestionIndex, questionLength } = this;
+        const skippable = this.quizData.meta.content.multiquestion.skippable;
+
+        this.prevButtonComponent = new NavigationButtonComponent(false, questionLength - 1, skippable, this);
+        const prevButton = this.prevButtonComponent.render(_currentQuestionIndex);
+
+        this.nextButtonComponent = new NavigationButtonComponent(true, questionLength - 1, skippable, this);
+        const nextButton = this.nextButtonComponent.render(_currentQuestionIndex);
+
+        return createElement('div', { children: [prevButton, nextButton], class: ["quiz-nav-buttons"] });
+    }
+
+    // ----- INIT -----
     render() {
         this.shadowRoot.innerHTML = '';
         this.applyStyles();
