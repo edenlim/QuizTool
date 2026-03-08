@@ -1,29 +1,41 @@
-import {
-    createElement,
-    normalizeClass
-} from "../general_functions.js";
+import { createElement, normalizeClass } from "../general_functions.js";
 
-export class AnswersComponent{
-    constructor(data, questionIndex){
+export class AnswersComponent {
+    constructor(data, questionIndex) {
         this.value = data.value;
         this.multiselect = data.multiselect;
         this.render_type = data.render_type;
         this.class = data.class;
-        this.correct_answers = data.correct_answers;
-        this.questionIndex = questionIndex
+        this.correct_answers = data.correct_answers ? data.correct_answers.map(String) : [];
+        this.questionIndex = questionIndex;
+        
         this.inputs = [];
+        this.cachedElements = null; 
     }
 
-    get selectedValues(){
+    get selectedValues() {
         return this.inputs
             .filter(input => input.checked)
             .map(input => input.value);
     }
 
-    render(){
+    isCorrect() {
+        const selected = this.selectedValues;
+        if (selected.length !== this.correct_answers.length) return false;
+        
+        return selected.every(val => this.correct_answers.includes(val));
+    }
+
+    disable() {
+        this.inputs.forEach(input => input.disabled = true);
+    }
+
+    render() {
+        if (this.cachedElements) return this.cachedElements;
+
         this.inputs = [];
 
-        return this.value.map((answer, index) => {
+        this.cachedElements = this.value.map((answer, index) => {
             const input = createElement('input', {});
             input.type = this.render_type;
             input.name = `question-${this.questionIndex}`;
@@ -43,5 +55,7 @@ export class AnswersComponent{
 
             return label;
         });
+
+        return this.cachedElements;
     }    
 }
