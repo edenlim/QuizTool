@@ -16,7 +16,7 @@
             },
             "multiquestion": {
                 "enabled": false,
-                "skippable": false,
+                "skippable": true,
                 "backtrackable": true
             }
         },
