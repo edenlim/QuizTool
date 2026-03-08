@@ -66,7 +66,6 @@ export class QuizWidget {
 
     trackMeta() {
         const { meta } = this.quizData;
-        console.log(meta)
         if (meta.data.score.enabled) this.score = 0;
         if (meta.data.weight.enabled) this.axes = meta.data.weight.axes;
     }
