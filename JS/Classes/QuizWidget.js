@@ -21,6 +21,7 @@ export class QuizWidget {
         this.nextButtonComponent = null;
         this.answersCache = [];
         this.answersContainer = null;
+        this.multiquestion = quizData.meta.content.multiquestion.enabled;
     }
     // ----- GETTERS AND SETTERS -----
     get currentQuestionIndex() {
@@ -65,25 +66,65 @@ export class QuizWidget {
 
     trackMeta() {
         const { meta } = this.quizData;
+        console.log(meta)
         if (meta.data.score.enabled) this.score = 0;
-        if (meta.data.weight.enabled) this.axes = meta.weight.axes;
+        if (meta.data.weight.enabled) this.axes = meta.data.weight.axes;
     }
+
+
 
     createQuizElements() {
         let timerElement = null;
-
-        const questionElement = this.createQuestionElement();
-        const answerElement = this.createAnswerElement();
-        const navDiv = this.createNavigationButtons();
 
         if (this.quizData.meta.content.timer.enabled) {
             const timer = new Timer(this.quizData.meta.content.timer);
             timerElement = timer.render();
             timer.run();
         }
+    
 
-        const containerElement = createElement('div', { children: [questionElement, answerElement, navDiv, timerElement], class: null });
-        this.shadowRoot.appendChild(containerElement);
+        if (this.multiquestion) {
+            const allBlocks = this.createAllQuizBlocks();
+            const submitBtn = this.createSubmitButton();
+
+            const children = [...allBlocks, submitBtn, timerElement].filter(Boolean);
+
+            const containerElement = createElement('div', { children: children, class: ["quiz-multi-container"] });
+            this.shadowRoot.appendChild(containerElement);
+            
+        } else {
+            const questionElement = this.createQuestionElement();
+            const answerElement = this.createAnswerElement();
+            const mainElement = createElement('div', {children:[questionElement, answerElement]})
+            const navDiv = this.createNavigationButtons();
+
+            const containerElement = createElement('div', { children: [mainElement, navDiv, timerElement], class: null });
+            this.shadowRoot.appendChild(containerElement);
+        }   
+    }
+
+    createSubmitButton() {
+        const submitBtn = createElement('button', { 
+            text: "Submit Quiz", 
+            class: ["quiz-submit-button"] 
+        });
+
+        submitBtn.addEventListener('click', () => {
+            const isSkippable = this.quizData.meta.content.multiquestion.skippable;
+
+            if (!isSkippable) {
+                const allAnswered = this.answersCache.every(comp => comp && comp.isAnswered());
+                
+                if (!allAnswered) {
+                    console.warn("Please answer all required questions before submitting.");
+                    return; 
+                }
+            }
+
+            this.showResults();
+        });
+
+        return submitBtn;
     }
 
     updateQuestionAndAnswersDOM() {
@@ -111,14 +152,43 @@ export class QuizWidget {
         return this.questionComponent.render();
     }
 
+    createAllQuizBlocks() {
+        const blocks = [];
+
+        for (let i = 0; i < this.questionLength; i++) {
+            const questionData = this.quizData.questions[i].question;
+            const qComp = new QuestionComponent(questionData, this);
+            const qElement = qComp.render();
+
+            const aComp = this.getAnswerComponent(i);
+            const aElements = aComp.render();
+            const answersData = this.quizData.questions[i].answers;
+            
+            const aContainer = createElement('div', {
+                children: aElements,
+                class: [...normalizeClass(answersData.class), "quiz-answers"]
+            });
+
+            const blockContainer = createElement('div', {
+                children: [qElement, aContainer],
+                class: ["quiz-question-block"]
+            });
+
+            blocks.push(blockContainer);
+        }
+
+        return blocks;
+    }
+
     // ----- ANSWERS -----
 
     createAnswerElement() {
         this.answersContainer = createElement('div', { class: ["quiz-answers-container"] });
-        
         this.populateAnswersContainer(this._currentQuestionIndex);
-        
         return this.answersContainer;
+    }
+
+    createAllAnswerElements(){
     }
 
     populateAnswersContainer(index) {
@@ -152,8 +222,6 @@ export class QuizWidget {
 
         return createElement('div', { children: [prevButton, nextButton], class: ["quiz-nav-buttons"] });
     }
-
-    
 
     // ----- INIT -----
     render() {

@@ -1,0 +1,86 @@
+{
+    "custom_styling": {
+        "enabled": false,
+        "endpoint": "style.css"
+    },
+    "meta":{
+        "name": "personality-101",
+        "content": {
+            "timer": {
+                "enabled":false,
+                "class": null
+            },
+            "pagination":{
+                "enabled": false,
+                "type": "nummerated",
+                "class": null
+            },
+            "multiquestion": {
+                "enabled": true,
+                "skippable": true,
+                "backtrackable": true
+            }
+        },
+        "data": {
+            "score": { 
+                "enabled": true
+            },
+            "weight": {
+                "enabled": true,
+                "axes": ["introvert", "extrovert", "ambivert"]
+            }
+        }
+    },
+    "questions": [
+        {
+            "question": {
+                "value": "On a saturday night, what would you like to do?",
+                "hint": null,
+                "class": null
+            },
+            "answers": {
+                "value": ["Sleep early", "Watch show", "go club"],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": null,
+                "correct_answers": true
+            },
+            "meta": {
+                "type": "boolean"
+            }
+        },
+        {
+            "question": {
+                "value": "What is your favourite color",
+                "hint": null,
+                "class": null
+            },
+            "answers": {
+                "value": ["red", "blue", "green"],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": null,
+                "correct_answers": true
+            },
+            "meta": {
+                "type": "boolean"
+            }
+        }
+    ],
+    "results": {
+        "heading": {
+            "class": null
+        },
+        "retry": {
+            "value": "Retry",
+            "enabled": true,
+            "class": null
+        },
+        "link": {
+            "enabled": true,
+            "value": "Click to go back",
+            "url": "./",
+            "class": null
+        }
+    }
+}
