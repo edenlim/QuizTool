@@ -2,16 +2,18 @@ import { createElement, normalizeClass } from "../general_functions.js";
 
 export class AnswersComponent {
     constructor(data, questionIndex) {
-        this.value = data.value || [];
+        this.values = data.values || [];
         this.multiselect = data.multiselect;
         this.render_type = data.render_type;
         this.class = data.class;
+        
         const correct = data.correct_answers;
         if (Array.isArray(correct)) {
             this.correct_answers = correct.map(String);
         } else {
             this.correct_answers = !!correct; 
         }
+        
         this.questionIndex = questionIndex;        
         this.inputs = [];
         this.cachedElements = null; 
@@ -19,8 +21,12 @@ export class AnswersComponent {
 
     get selectedValues() {
         return this.inputs
-            .filter(input => input.checked)
-            .map(input => input.value);
+            .filter(inputElement => inputElement.checked)
+            .map(inputElement => inputElement.value);
+    }
+
+    get selectedAnswerObjects() {
+        return this.selectedValues.map(indexString => this.values[parseInt(indexString, 10)]);
     }
 
     isAnswered() {
@@ -28,40 +34,44 @@ export class AnswersComponent {
     }
 
     isCorrect() {
+        if (this.correct_answers === true) {
+            return this.isAnswered();
+        }
+
         const selected = this.selectedValues;
         if (selected.length !== this.correct_answers.length) return false;
         
-        return selected.every(val => this.correct_answers.includes(val));
+        return selected.every(selectedValue => this.correct_answers.includes(selectedValue));
     }
 
     disable() {
-        this.inputs.forEach(input => input.disabled = true);
+        this.inputs.forEach(inputElement => inputElement.disabled = true);
     }
 
     render() {
         if (this.cachedElements) return this.cachedElements;
 
         this.inputs = [];
+        console.log(this.values)
+        this.cachedElements = this.values.map((answerObject, answerIndex) => {
+            const inputElement = createElement('input', {});
+            inputElement.type = this.render_type;
+            inputElement.name = `question-${this.questionIndex}`;
+            inputElement.value = answerIndex.toString();
+            inputElement.id = `q${this.questionIndex}-a${answerIndex}`;
 
-        this.cachedElements = this.value.map((answer, index) => {
-            const input = createElement('input', {});
-            input.type = this.render_type;
-            input.name = `question-${this.questionIndex}`;
-            input.value = answer;
-            input.id = `q${this.questionIndex}-a${index}`;
+            this.inputs.push(inputElement);
 
-            this.inputs.push(input);
-
-            const label = createElement('label', {
+            const labelElement = createElement('label', {
                 children: [
-                    input,
-                    document.createTextNode(answer)
+                    inputElement,
+                    document.createTextNode(answerObject.value)
                 ],
             });
 
-            label.classList.add(...normalizeClass(this.class), "quiz-answer");
+            labelElement.classList.add(...normalizeClass(this.class), "quiz-answer");
 
-            return label;
+            return labelElement;
         });
 
         return this.cachedElements;

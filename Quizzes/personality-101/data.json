@@ -39,7 +39,34 @@
                 "class": null
             },
             "answers": {
-                "value": ["Sleep early", "Watch show", "go club"],
+                "values": [{
+                    "value": "Sleep early",
+                    "axes": [{
+                        "axis": 0,
+                        "weight": 2
+                    },{
+                        "axis": 2,
+                        "weight": 2
+                    }]
+                }, {
+                    "value": "Watch show",
+                    "axes": [{
+                        "axis": 0,
+                        "weight": 2
+                    },{
+                        "axis": 1,
+                        "weight": 2
+                    }]
+                }, {
+                    "value": "go club",
+                    "axes": [{
+                        "axis": 1,
+                        "weight": 2
+                    },{
+                        "axis": 2,
+                        "weight": 2
+                    }]
+                }],
                 "multiselect": false,
                 "render_type": "radio",
                 "class": null,
@@ -56,7 +83,25 @@
                 "class": null
             },
             "answers": {
-                "value": ["red", "blue", "green"],
+                "values": [{
+                    "value":"red",
+                    "axes": [{
+                        "axis": 1,
+                        "weight": 1
+                    }]
+                }, {
+                    "value": "blue",
+                    "axes": [{
+                        "axis": 0,
+                        "weight": 1
+                    }]
+                }, {
+                    "value": "green",
+                    "axes": [{
+                        "axis": 2,
+                        "weight": 1
+                    }]
+                }],
                 "multiselect": false,
                 "render_type": "radio",
                 "class": null,
