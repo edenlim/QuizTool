@@ -39,7 +39,19 @@
                 "class": null
             },
             "answers": {
-                "value": [1, 10, 2, 200],
+                "values": [{
+                    "value":"1",
+                    "axes": null
+                },{
+                    "value":"10",
+                    "axes": null
+                },{
+                    "value":"2",
+                    "axes": null
+                },{
+                    "value":"20",
+                    "axes": null
+                }],
                 "multiselect": false,
                 "render_type": "radio",
                 "class": null,
@@ -56,11 +68,23 @@
                 "class": null
             },
             "answers": {
-                "value": [10, 9, 8, 7],
+                "values": [{
+                    "value":"7",
+                    "axes": null
+                },{
+                    "value":"8",
+                    "axes": null
+                },{
+                    "value":"9",
+                    "axes": null
+                },{
+                    "value":"10",
+                    "axes": null
+                }],
                 "multiselect": false,
                 "render_type": "radio",
                 "class": null,
-                "correct_answers": [10]
+                "correct_answers": [3]
             },
             "meta": {
                 "type": "boolean"
