@@ -14,13 +14,13 @@ export class SingleQuestionRenderer extends QuizRenderer {
     }
 
     createQuizElements() {
-        const timerElement = this.createTimerElement();
+        const timerComponent = this.createTimerComponent();
         const questionElement = this.createQuestionElement();
         const answerElement = this.createAnswerElement();
         const mainContentElement = createElement('div', { children: [questionElement, answerElement] });
         const navigationElement = this.createNavigationButtons();
 
-        const wrapperElement = createElement('div', { children: [mainContentElement, navigationElement, timerElement], class: null });
+        const wrapperElement = createElement('div', { children: [mainContentElement, navigationElement, timerComponent], class: null });
         this.shadowRoot.appendChild(wrapperElement);
     }
 

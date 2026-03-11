@@ -1,11 +1,21 @@
-import { Timer } from "./Timer.js";
+import { TimerComponent } from "./TimerComponent.js";
 import { ResultsComponent } from "./ResultsComponent.js";
 import { importStyle } from "../general_functions.js";
 
 export class QuizRenderer {
+    #widget;
+    #shadowRoot
     constructor(widget) {
-        this.widget = widget;
-        this.shadowRoot = widget.shadowRoot;
+        this.#widget = widget;
+        this.#shadowRoot = widget.shadowRoot;
+    }
+
+    get widget(){
+        return this.#widget;
+    }
+
+    get shadowRoot(){
+        return this.#shadowRoot;
     }
 
     applyStyles() {
@@ -15,12 +25,12 @@ export class QuizRenderer {
         importStyle(`./Quizzes/${this.widget.identifier}/${stylingData.endpoint}`, this.shadowRoot);
     }
 
-    createTimerElement() {
+    createTimerComponent() {
         if (!this.widget.quizData.meta.content.timer.enabled) return null;
-        const timerInstance = new Timer(this.widget.quizData.meta.content.timer);
-        const timerElement = timerInstance.render();
+        const timerInstance = new TimerComponent(this.widget.quizData.meta.content.timer);
+        const timerComponent = timerInstance.render();
         timerInstance.run();
-        return timerElement;
+        return timerComponent;
     }
 
     showResults() {

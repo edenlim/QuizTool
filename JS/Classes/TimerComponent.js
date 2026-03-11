@@ -1,13 +1,10 @@
-import {
-    createElement,
-    normalizeClass
-} from "../general_functions.js";
+import {createElement, normalizeClass} from "../general_functions.js";
 
-export class Timer {
+export class TimerComponent {
     constructor(timerData) {
         this.time = 0;
         this.interval = null;
-        this.timeElement = null;
+        this.timeComponent = null;
         this.timerData = timerData;
     }
 
@@ -18,8 +15,8 @@ export class Timer {
     }
 
     updateDisplay() {
-        if (this.timeElement) {
-            this.timeElement.textContent = this.formatTime();
+        if (this.timeComponent) {
+            this.timeComponent.textContent = this.formatTime();
         }
     }
 
@@ -38,9 +35,11 @@ export class Timer {
     }
 
     createTimerElement() {
-        this.timeElement = createElement('p', {text: this.formatTime()});
-        const containerElement = createElement('div', {children: [this.timeElement], class: [...normalizeClass(this.timerData.class), "quiz-timer"]});
-        return containerElement;
+        this.timeComponent = createElement('p', {text: this.formatTime()});
+        return createElement('div', {
+            children: [this.timeComponent],
+            class: [...normalizeClass(this.timerData.class), "quiz-timer"]
+        });
     }
 
     render() {

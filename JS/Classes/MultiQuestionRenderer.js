@@ -4,10 +4,10 @@ import { createElement, normalizeClass } from "../general_functions.js";
 
 export class MultiQuestionRenderer extends QuizRenderer {
     createQuizElements() {
-        const timerElement = this.createTimerElement();
+        const timerComponent = this.createTimerComponent();
         const allBlocks = this.createAllQuizBlocks();
         const submitBtn = this.createSubmitButton();
-        const childrenElements = [...allBlocks, submitBtn, timerElement].filter(Boolean);
+        const childrenElements = [...allBlocks, submitBtn, timerComponent].filter(Boolean);
 
         const containerElement = createElement('div', { children: childrenElements, class: ["quiz-multi-container"] });
         this.shadowRoot.appendChild(containerElement);
