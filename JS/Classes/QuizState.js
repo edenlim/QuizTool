@@ -1,4 +1,6 @@
-import {AnswersComponent} from "./AnswersComponent.js";
+// === File: QuizState.js (Model) ===
+import { AnswersComponent } from "./AnswersComponent.js";
+
 export class QuizState {
     constructor(quizData) {
         this.quizData = quizData;
@@ -13,12 +15,12 @@ export class QuizState {
     }
 
     trackMeta() {
-        const { meta } = this.quizData;
-        if (meta.data.score && meta.data.score.enabled) {
+        const metaData = this.quizData.meta.data;
+        if (metaData.score && metaData.score.enabled) {
             this.score = 0;
         }
-        if (meta.data.weight && meta.data.weight.enabled) {
-            this.axes = meta.data.weight.axes;
+        if (metaData.weight && metaData.weight.enabled) {
+            this.axes = metaData.weight.axes;
             this.axesScores = new Array(this.axes.length).fill(0);
         }
     }
@@ -27,8 +29,8 @@ export class QuizState {
         return this._currentQuestionIndex;
     }
 
-    set currentQuestionIndex(value) {
-        this._currentQuestionIndex = value;
+    set currentQuestionIndex(valueTarget) {
+        this._currentQuestionIndex = valueTarget;
     }
 
     canProceedTo(targetIndex) {
@@ -65,8 +67,8 @@ export class QuizState {
             if (!answerComponent) return;
 
             if (answerComponent.correct_answers === true) {
-                const selectedObjects = answerComponent.selectedAnswerObjects;
-                selectedObjects.forEach(answerObject => {
+                const selectedObjectsArray = answerComponent.selectedAnswerObjects;
+                selectedObjectsArray.forEach(answerObject => {
                     if (answerObject.axes) {
                         answerObject.axes.forEach(axisData => {
                             this.axesScores[axisData.axis] += axisData.weight;

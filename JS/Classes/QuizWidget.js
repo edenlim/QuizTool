@@ -1,4 +1,4 @@
-// === File: QuizWidget.js ===
+// === File: QuizWidget.js (Controller) ===
 import { QuizState } from "./QuizState.js";
 import { SingleQuestionRenderer } from "./SingleQuestionRenderer.js";
 import { MultiQuestionRenderer } from "./MultiQuestionRenderer.js";
@@ -8,13 +8,8 @@ export class QuizWidget {
         this.mountElement = mountElement;
         this.identifier = identifier;
         this.shadowRoot = this.mountElement.attachShadow({ mode: 'open' });
-        
+
         this.state = new QuizState(quizData);
-        
-        this.prevButtonComponent = null;
-        this.nextButtonComponent = null;
-        this.questionComponent = null;
-        this.answersContainer = null;
 
         if (this.state.multiquestion) {
             this.renderer = new MultiQuestionRenderer(this);
@@ -32,30 +27,14 @@ export class QuizWidget {
 
         if (this.state.canProceedTo(targetIndex)) {
             this.state.currentQuestionIndex = targetIndex;
-            
-            if (!this.state.multiquestion) {
-                this.prevButtonComponent.update(targetIndex);
-                this.nextButtonComponent.update(targetIndex);
-                this.renderer.updateQuestionAndAnswersDOM();
-            }
+            this.renderer.updateView(targetIndex);
         }
     }
 
-    get quizData() {
-        return this.state.quizData;
-    }
-
-    get answersCache() {
-        return this.state.answersCache;
-    }
-
-    get questionLength() {
-        return this.state.questionLength;
-    }
-
-    get multiquestion() {
-        return this.state.multiquestion;
-    }
+    get quizData() { return this.state.quizData; }
+    get answersCache() { return this.state.answersCache; }
+    get questionLength() { return this.state.questionLength; }
+    get multiquestion() { return this.state.multiquestion; }
 
     getAnswerComponent(indexTarget) {
         return this.state.getAnswerComponent(indexTarget);

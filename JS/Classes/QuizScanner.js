@@ -5,7 +5,7 @@ export class QuizScanner {
         this.activeWidgets = [];
     }
 
-    async scanForWidgets() {
+    async scanForMount() {
         const widgetContainers = document.querySelectorAll('.quiz-widget');
         
         for (const containerElement of widgetContainers) {
