@@ -6,6 +6,7 @@ export class ResultsComponent {
     #widget;
     #scoreEnabled;
     #weightEnabled;
+    #winningData;
 
     constructor(quizData, userAnswers, widget) {
         this.#quizData = quizData;
@@ -13,6 +14,7 @@ export class ResultsComponent {
         this.#widget = widget;
         this.#scoreEnabled = quizData.meta.data.score.enabled;
         this.#weightEnabled = quizData.meta.data.weight.enabled;
+        this.#winningData = null;
     }
 
     calculateScore() {
@@ -28,9 +30,11 @@ export class ResultsComponent {
     renderButtons() {
         const retryData = this.#quizData.results.retry;
         const linkData = this.#quizData.results.link;
+        const weightedRedirectData = this.#quizData.results.weighted_redirect;
 
         let retryButtonElement = null;
         let linkButtonElement = null;
+        let maxButtonElement = null;
 
         // 1. Retry Button Logic
         if (retryData && retryData.enabled) {
@@ -56,24 +60,85 @@ export class ResultsComponent {
             });
         }
 
+        if(weightedRedirectData && weightedRedirectData.enabled){
+            const winningData = this.#winningData
+            const hasCustomData = winningData.button_value && winningData.url;
+
+            const buttonText = hasCustomData ? winningData.button_value : "Return Home";
+            const targetUrl = hasCustomData ? winningData.url : "./";
+
+            maxButtonElement = createElement('button', { text: buttonText });
+
+            maxButtonElement.addEventListener('click', () => {
+                window.location.href = targetUrl;
+            });
+        }
+
         return createElement('div', {
-            children: [retryButtonElement, linkButtonElement].filter(Boolean),
+            children: [retryButtonElement, linkButtonElement,maxButtonElement].filter(Boolean),
             class: ["quiz-results-buttons"]
         });
     }
 
-    render() {
+    renderScoreSection() {
         const score = this.calculateScore();
-        const total = this.#quizData.questions.length;
-        const classes = this.#quizData.results.heading.class;
+        const total = this.#widget.getTotalBooleanQuestions();
 
-        const headingElement = createElement('h2', { text: "Quiz Complete" });
-        const scoreTextElement = createElement('p', { text: `You scored ${score} out of ${total}.` });
-        const buttonsContainer = this.renderButtons();
+        const heading = createElement('h3', { text: "Performance Score" });
+        const details = createElement('p', { text: `You got ${score} out of ${total} correct.` });
+
+        return createElement('div', { children: [heading, details], class: ["results-score-box"] });
+    }
+
+    renderWeightShowAll() {
+        const axesScores = this.#widget.getAxesScore();
+        const axesLabels = this.#quizData.meta.data.weight.axes;
+        const heading = createElement('h3', { text: "Your Profile Results" });
+        const list = createElement('ul', { class: ["results-weight-list"] });
+
+        axesLabels.forEach((axis, index) => {
+            const listItem = createElement('li', {
+                text: `${axis.value}: ${axesScores[index]} points`
+            });
+            list.appendChild(listItem);
+        });
+
+        return createElement('div', { children: [heading, list], class: ["results-weight-box"] });
+    }
+
+    renderWeightShowMax() {
+        const heading = createElement('h3', { text: `${this.#winningData.content}` });
+        return createElement('div', { children: [heading], class: ["results-weight-box"] });
+    }
+
+    cacheWinningData(){
+        const axesScores = this.#widget.getAxesScore();
+        const axesLabels = this.#quizData.meta.data.weight.axes;
+        const maxIndex = axesScores.reduce((bestIndex, currentValue, currentIndex, array) =>
+            currentValue > array[bestIndex] ? currentIndex : bestIndex, 0);
+        this.#winningData = axesLabels[maxIndex]
+    }
+
+
+
+    renderWeightSection() {
+        this.#widget.calculateWeightScore();
+        this.cacheWinningData();
+
+        const single = this.renderWeightShowMax();
+        const multi = this.renderWeightShowAll()
+        return createElement('div', { children: [single, multi], class: ["results-weight-box"] });
+    }
+
+    render() {
+
+        const scoreSection = this.#scoreEnabled ? this.renderScoreSection() : null;
+        const weightedSection = this.#weightEnabled ? this.renderWeightSection() : null
+        const buttonSection = this.renderButtons();
 
         return createElement('div', {
-            children: [headingElement, scoreTextElement, buttonsContainer],
-            class: [...normalizeClass(classes), "quiz-results-container"]
+            children: [scoreSection, weightedSection, buttonSection].filter(Boolean),
+            class: [ "quiz-results-container"]
         });
     }
 }

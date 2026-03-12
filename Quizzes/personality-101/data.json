@@ -23,11 +23,26 @@
         },
         "data": {
             "score": { 
-                "enabled": true
+                "enabled": false
             },
             "weight": {
                 "enabled": true,
-                "axes": ["introvert", "extrovert", "ambivert"]
+                "axes": [{
+                  "value": "introvert",
+                  "content": "You are an introvert!",
+                  "url": "./Redirects/introvert.html",
+                  "button_value": "See more about introverts"
+                },{
+                  "value": "extrovert",
+                  "content": "You are an extrovert!",
+                  "url": "./Redirects/extrovert.html",
+                  "button_value": "See more about extrovert"
+                },{
+                  "value": "ambivert",
+                  "content": "You are an ambivert!",
+                  "url": "./Redirects/ambivert.html",
+                  "button_value": "See more about ambivert"
+                }]
             }
         }
     },
@@ -126,6 +141,9 @@
             "value": "Click to go back",
             "url": "./",
             "class": null
+        },
+        "weighted_redirect": {
+          "enabled": true
         }
     }
 }

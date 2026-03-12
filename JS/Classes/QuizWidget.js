@@ -68,6 +68,18 @@ export class QuizWidget {
         return this.#state.getAnswerComponent(indexTarget);
     }
 
+    getTotalBooleanQuestions(){
+        return this.#state.totalBooleanQuestions;
+    }
+
+    getAxesScore(){
+        return this.#state.axesScores;
+    }
+
+    calculateWeightScore(){
+        this.#state.calculateScore();
+    }
+
     resetQuiz() {
         this.#state.reset();
         this.render();

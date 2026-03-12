@@ -9,6 +9,7 @@ export class QuizState {
     #axesScores;
     #currentQuestionIndex;
     #answersCache;
+    #totalBooleanQuestions;
 
     constructor(quizData) {
         this.#quizData = quizData;
@@ -19,7 +20,9 @@ export class QuizState {
         this.#axesScores = null;
         this.#currentQuestionIndex = 0;
         this.#answersCache = [];
+        this.#totalBooleanQuestions = 0;
         this.trackMeta();
+
     }
 
     get currentQuestionIndex() {
@@ -46,15 +49,45 @@ export class QuizState {
         return this.#answersCache;
     }
 
+    get totalBooleanQuestions(){
+        return this.#totalBooleanQuestions;
+    }
+
+    get axesScores(){
+
+        return this.#axesScores;
+    }
+
+    calculateScore(){
+        this.#answersCache.forEach(answers => {
+            const selectedValues = answers.selectedValues
+            const choices = answers.values;
+
+            selectedValues.forEach(chosenAnswerIndex =>{
+                const chosenAxes = choices[selectedValues].axes
+                chosenAxes.forEach(axisInfo =>{
+                    const axisIndex = axisInfo.axis;
+                    const axisWeight = axisInfo.weight;
+                    this.#axesScores[axisIndex] += axisWeight;
+                })
+            })
+        })
+    }
+
     trackMeta() {
         const metaData = this.#quizData.meta.data;
-        if (metaData.score && metaData.score.enabled) {
-            this.#score = 0;
-        }
-        if (metaData.weight && metaData.weight.enabled) {
+
+        if (metaData.score?.enabled) this.#score = 0;
+        if (metaData.weight?.enabled) {
             this.#axes = metaData.weight.axes;
             this.#axesScores = new Array(this.#axes.length).fill(0);
         }
+
+        const weightedCount = this.#quizData.questions.filter(
+            q => q.answers.correct_answers === true
+        ).length;
+
+        this.#totalBooleanQuestions = this.#quizData.questions.length - weightedCount;
     }
 
     canProceedTo(targetIndex) {

@@ -39,6 +39,10 @@ export class AnswersComponent {
             .map(inputElement => inputElement.value);
     }
 
+    get values(){
+        return this.#values;
+    }
+
     // Required by QuizState.js to calculate weighted axes scores
     get selectedAnswerObjects() {
         return this.selectedValues.map(indexString => this.#values[parseInt(indexString, 10)]);
