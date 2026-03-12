@@ -1,44 +1,49 @@
-import {createElement, normalizeClass} from "../general_functions.js";
+import { createElement, normalizeClass } from "../general_functions.js";
 
 export class TimerComponent {
+    #time;
+    #interval;
+    #timerElement;
+    #timerData;
+
     constructor(timerData) {
-        this.time = 0;
-        this.interval = null;
-        this.timeComponent = null;
-        this.timerData = timerData;
+        this.#time = 0;
+        this.#interval = null;
+        this.#timerElement = null;
+        this.#timerData = timerData;
     }
 
     formatTime() {
-        const minutes = Math.floor(this.time / 60);
-        const seconds = this.time % 60;
+        const minutes = Math.floor(this.#time / 60);
+        const seconds = this.#time % 60;
         return `${minutes}:${seconds.toString().padStart(2, '0')}`;
     }
 
     updateDisplay() {
-        if (this.timeComponent) {
-            this.timeComponent.textContent = this.formatTime();
+        if (this.#timerElement) {
+            this.#timerElement.textContent = this.formatTime();
         }
     }
 
     run() {
-        if (this.interval) return;
+        if (this.#interval) return;
 
-        this.interval = setInterval(() => {
-            this.time += 1;
+        this.#interval = setInterval(() => {
+            this.#time += 1;
             this.updateDisplay();
         }, 1000);
     }
 
     stop() {
-        clearInterval(this.interval);
-        this.interval = null;
+        clearInterval(this.#interval);
+        this.#interval = null;
     }
 
     createTimerElement() {
-        this.timeComponent = createElement('p', {text: this.formatTime()});
+        this.#timerElement = createElement('p', { text: this.formatTime() });
         return createElement('div', {
-            children: [this.timeComponent],
-            class: [...normalizeClass(this.timerData.class), "quiz-timer"]
+            children: [this.#timerElement],
+            class: [...normalizeClass(this.#timerData.class), "quiz-timer"]
         });
     }
 

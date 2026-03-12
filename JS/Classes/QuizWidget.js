@@ -37,11 +37,14 @@ export class QuizWidget {
     }
 
     set currentQuestionIndex(targetIndex) {
+        if (!Number.isInteger(targetIndex) || targetIndex < 0) return;
+
         if (this.#state.currentQuestionIndex === targetIndex) return;
 
         if (this.#state.canProceedTo(targetIndex)) {
             this.#state.currentQuestionIndex = targetIndex;
-            this.#renderer.updateView(targetIndex);
+
+            this.#renderer.updateView?.(targetIndex);
         }
     }
 

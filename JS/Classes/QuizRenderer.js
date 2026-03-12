@@ -25,7 +25,7 @@ export class QuizRenderer {
         importStyle(`./Quizzes/${this.widget.identifier}/${stylingData.endpoint}`, this.shadowRoot);
     }
 
-    createTimerComponent() {
+    createTimerElement() {
         if (!this.widget.quizData.meta.content.timer.enabled) return null;
         const timerInstance = new TimerComponent(this.widget.quizData.meta.content.timer);
         const timerComponent = timerInstance.render();
@@ -42,9 +42,5 @@ export class QuizRenderer {
 
     createQuizElements() {
         throw new Error("createQuizElements must be implemented by subclass");
-    }
-
-    updateView(targetIndex) {
-        // Base method to be overridden by subclasses if needed
     }
 }
