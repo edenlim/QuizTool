@@ -3,35 +3,45 @@ import { QuestionComponent } from "./QuestionComponent.js";
 import { createElement, normalizeClass } from "../general_functions.js";
 
 export class MultiQuestionRenderer extends QuizRenderer {
+    #submitBtn;
+    #questionBlocks;
+
+    constructor(widget) {
+        super(widget);
+        this.#submitBtn = null;
+        this.#questionBlocks = [];
+    }
+
     createQuizElements() {
         const timerElement = this.createTimerElement();
-        const allBlocks = this.createAllQuizBlocks();
-        const submitBtn = this.createSubmitButton();
-        const childrenElements = [...allBlocks, submitBtn, timerElement].filter(Boolean);
+        this.#questionBlocks = this.createAllQuizBlocks();
+        this.#submitBtn = this.createSubmitButton();
+
+        const childrenElements = [...this.#questionBlocks, this.#submitBtn, timerElement].filter(Boolean);
 
         const containerElement = createElement('div', { children: childrenElements, class: ["quiz-multi-container"] });
         this.shadowRoot.appendChild(containerElement);
     }
 
     createSubmitButton() {
-        const submitBtn = createElement('button', { 
-            text: "Submit Quiz", 
-            class: ["quiz-submit-button"] 
+        const submitBtnElement = createElement('button', {
+            text: "Submit Quiz",
+            class: ["quiz-submit-button"]
         });
 
-        submitBtn.addEventListener('click', () => {
+        submitBtnElement.addEventListener('click', () => {
             const isSkippable = this.widget.quizData.meta.content.multiquestion.skippable;
             if (!isSkippable) {
                 const allAnswered = this.widget.answersCache.every(comp => comp && comp.isAnswered());
                 if (!allAnswered) {
                     console.warn("Please answer all required questions before submitting.");
-                    return; 
+                    return;
                 }
             }
             this.widget.showResults();
         });
 
-        return submitBtn;
+        return submitBtnElement;
     }
 
     createAllQuizBlocks() {
@@ -42,11 +52,11 @@ export class MultiQuestionRenderer extends QuizRenderer {
             const questionElement = questionComp.render();
 
             const answerComp = this.widget.getAnswerComponent(questionIndex);
-            const answerElements = answerComp.render();
+            const answerElementsArray = answerComp.render();
             const answersData = this.widget.quizData.questions[questionIndex].answers;
-            
+
             const answerContainer = createElement('div', {
-                children: answerElements,
+                children: answerElementsArray,
                 class: [...normalizeClass(answersData.class), "quiz-answers"]
             });
 

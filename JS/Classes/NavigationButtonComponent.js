@@ -1,53 +1,60 @@
-import { createElement, normalizeClass } from "../general_functions.js";
+import { createElement } from "../general_functions.js";
 
 export class NavigationButtonComponent {
+    #direction;
+    #finalQuestionIndex;
+    #skippable;
+    #widget;
+    #button;
+    #submittable;
+
     constructor(direction, finalQuestionIndex, skippable, widget) {
-        this.direction = direction;
-        this.finalQuestionIndex = finalQuestionIndex;
-        this.widget = widget;
-        this.skippable = skippable;
-        this.button = null;
-        this.submittable = false;
+        this.#direction = direction;
+        this.#finalQuestionIndex = finalQuestionIndex;
+        this.#skippable = skippable;
+        this.#widget = widget;
+        this.#button = null;
+        this.#submittable = false;
     }
 
     submit() {
-        this.widget.showResults();
+        this.#widget.showResults();
     }
 
     update(currentIndex) {
-        if (!this.button) return;
+        if (!this.#button) return;
 
-        if (this.direction) {
-            this.button.textContent = currentIndex === this.finalQuestionIndex ? "Submit" : "Next";
-            this.submittable = currentIndex === this.finalQuestionIndex;
+        if (this.#direction) {
+            this.#button.textContent = currentIndex === this.#finalQuestionIndex ? "Submit" : "Next";
+            this.#submittable = currentIndex === this.#finalQuestionIndex;
         } else {
-            if(this.button.textContent === "") this.button.textContent = "Previous";
-            this.button.disabled = currentIndex === 0;
+            if(this.#button.textContent === "") this.#button.textContent = "Previous";
+            this.#button.disabled = currentIndex === 0;
         }
     }
 
     navigate() {
-        let newIndex;
-        if (this.direction) {
-            if(this.submittable){
+        let newIndexTarget;
+        if (this.#direction) {
+            if(this.#submittable){
                 this.submit();
                 return;
             }
-            newIndex = Math.min(this.widget.currentQuestionIndex + 1, this.finalQuestionIndex);
+            newIndexTarget = Math.min(this.#widget.currentQuestionIndex + 1, this.#finalQuestionIndex);
         } else {
-            newIndex = Math.max(this.widget.currentQuestionIndex - 1, 0);
+            newIndexTarget = Math.max(this.#widget.currentQuestionIndex - 1, 0);
         }
-        this.widget.currentQuestionIndex = newIndex;
+        this.#widget.currentQuestionIndex = newIndexTarget;
     }
 
     render(currentIndex) {
-        this.button = createElement('button', {});
+        this.#button = createElement('button', {});
         this.update(currentIndex);
-        
-        this.button.addEventListener('click', () => {
+
+        this.#button.addEventListener('click', () => {
             this.navigate();
         });
-        
-        return this.button;
+
+        return this.#button;
     }
 }

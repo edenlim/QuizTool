@@ -2,7 +2,7 @@ import { QuizScanner } from "./Classes/QuizScanner.js";
 window.QuizApp = {
     init: () => {
         const scanner = new QuizScanner();
-        scanner.scanForWidgets();
+        scanner.scanForMount();
     }
 };
 

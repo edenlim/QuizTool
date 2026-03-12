@@ -1,33 +1,43 @@
-import { Timer } from "./Timer.js";
+import { TimerComponent } from "./TimerComponent.js";
 import { ResultsComponent } from "./ResultsComponent.js";
 import { importStyle } from "../general_functions.js";
 
 export class QuizRenderer {
+    #widget;
+    #shadowRoot
     constructor(widget) {
-        this.widget = widget;
-        this.shadowRoot = widget.shadowRoot;
+        this.#widget = widget;
+        this.#shadowRoot = widget.shadowRoot;
+    }
+
+    get widget(){
+        return this.#widget;
+    }
+
+    get shadowRoot(){
+        return this.#shadowRoot;
     }
 
     applyStyles() {
         importStyle("./CSS/quiz_default.css", this.shadowRoot);
-        const styling = this.widget.quizData.custom_styling;
-        if (!styling.enabled || !styling.endpoint) return;
-        importStyle(`./Quizzes/${this.widget.identifier}/${styling.endpoint}`, this.shadowRoot);
+        const stylingData = this.widget.quizData.custom_styling;
+        if (!stylingData.enabled || !stylingData.endpoint) return;
+        importStyle(`./Quizzes/${this.widget.identifier}/${stylingData.endpoint}`, this.shadowRoot);
     }
 
     createTimerElement() {
         if (!this.widget.quizData.meta.content.timer.enabled) return null;
-        const timer = new Timer(this.widget.quizData.meta.content.timer);
-        const timerElement = timer.render();
-        timer.run();
-        return timerElement;
+        const timerInstance = new TimerComponent(this.widget.quizData.meta.content.timer);
+        const timerComponent = timerInstance.render();
+        timerInstance.run();
+        return timerComponent;
     }
 
     showResults() {
         this.shadowRoot.innerHTML = '';
         this.applyStyles();
-        const results = new ResultsComponent(this.widget.quizData, this.widget.answersCache, this.widget);
-        this.shadowRoot.appendChild(results.render());
+        const resultsInstance = new ResultsComponent(this.widget.quizData, this.widget.answersCache, this.widget);
+        this.shadowRoot.appendChild(resultsInstance.render());
     }
 
     createQuizElements() {

@@ -11,8 +11,8 @@ Planning
 |Analysis of the current situation<br>|2 hrs|
 |Creation of Target concept and specifications|6 hrs|
 |**Design**|(Total 11 hrs)|
-|Designing UI Interface|4 hrs|
-|Planning Quiz Logic|1 hr|
+|Designing UI Interface|3 hrs|
+|Planning Quiz Logic|2 hr|
 |Planning JSON Data Model|2 hrs|
 |Planning JS Components|4 hrs|
 |**Realisation**|(Total 36 hrs)|
