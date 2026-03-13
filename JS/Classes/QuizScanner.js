@@ -143,7 +143,13 @@ export class QuizScanner {
         const widgetContainers = document.querySelectorAll('.quiz-widget');
 
         for (const containerElement of widgetContainers) {
-            this.#identifier = containerElement.dataset.quizId;
+            const identifier = containerElement.dataset.quizId;
+
+            if (!identifier) {
+                throw new Error("Missing required data attribute: data-quiz-id");
+            }
+
+            this.#identifier = identifier;
 
             try {
                 const networkResponse = await fetch(`./Quizzes/${this.#identifier}/data.json`);
