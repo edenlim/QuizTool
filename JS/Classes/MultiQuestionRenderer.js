@@ -19,7 +19,7 @@ export class MultiQuestionRenderer extends QuizRenderer {
 
         const childrenElements = [...this.#questionBlocks, this.#submitBtn, timerElement].filter(Boolean);
 
-        const containerElement = createElement('div', { children: childrenElements, class: ["quiz-multi-container"] });
+        const containerElement = createElement('div', { children: childrenElements, class: ["quiz-multi-container", "quiz-container"] });
         this.shadowRoot.appendChild(containerElement);
     }
 

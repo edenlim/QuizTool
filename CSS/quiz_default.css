@@ -3,3 +3,9 @@ p {
     font-weight: bold;
     color: green;
 }
+
+.quiz-container {
+    border: 1px solid #555;
+    margin: 1rem 0;
+    padding: 1rem;
+}
