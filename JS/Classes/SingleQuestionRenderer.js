@@ -24,7 +24,7 @@ export class SingleQuestionRenderer extends QuizRenderer {
         const answerElement = this.createAnswerElement();
         const mainContentElement = createElement('div', { children: [questionElement, answerElement] });
         const navigationElement = this.createNavigationButtons();
-        const wrapperElement = createElement('div', { children: [mainContentElement, navigationElement, timerComponent].filter(Boolean), class: null });
+        const wrapperElement = createElement('div', { children: [mainContentElement, navigationElement, timerComponent].filter(Boolean), class: ["quiz-single-container", "quiz-container"] });
         this.shadowRoot.appendChild(wrapperElement);
     }
 

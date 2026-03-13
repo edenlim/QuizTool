@@ -88,7 +88,7 @@
                 "correct_answers": true
             },
             "meta": {
-                "type": "boolean"
+                "type": "weighted"
             }
         },
         {
@@ -123,7 +123,7 @@
                 "correct_answers": true
             },
             "meta": {
-                "type": "boolean"
+                "type": "weighted"
             }
         }
     ],
