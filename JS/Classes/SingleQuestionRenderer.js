@@ -24,7 +24,9 @@ export class SingleQuestionRenderer extends QuizRenderer {
         const answerElement = this.createAnswerElement();
         const mainContentElement = createElement('div', { children: [questionElement, answerElement] });
         const navigationElement = this.createNavigationButtons();
-        const wrapperElement = createElement('div', { children: [mainContentElement, navigationElement, timerComponent].filter(Boolean), class: ["quiz-single-container", "quiz-container"] });
+        const test = createElement('div', {text: "IF THIS HAS A RED BACKGROUND, THEN THE WIDGET HAS FAILED IN ITS CSS ISOLATION", class: ["test"]})
+
+        const wrapperElement = createElement('div', { children: [test, mainContentElement, navigationElement, timerComponent].filter(Boolean), class: ["quiz-single-container", "quiz-container"] });
         this.shadowRoot.appendChild(wrapperElement);
     }
 

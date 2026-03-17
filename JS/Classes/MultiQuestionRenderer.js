@@ -17,7 +17,9 @@ export class MultiQuestionRenderer extends QuizRenderer {
         this.#questionBlocks = this.createAllQuizBlocks();
         this.#submitBtn = this.createSubmitButton();
 
-        const childrenElements = [...this.#questionBlocks, this.#submitBtn, timerElement].filter(Boolean);
+        const test = createElement('div', {text: "IF THIS HAS A RED BACKGROUND, THEN THE WIDGET HAS FAILED IN ITS CSS ISOLATION", class: ["test"]})
+
+        const childrenElements = [test, ...this.#questionBlocks, this.#submitBtn, timerElement].filter(Boolean);
 
         const containerElement = createElement('div', { children: childrenElements, class: ["quiz-multi-container", "quiz-container"] });
         this.shadowRoot.appendChild(containerElement);
