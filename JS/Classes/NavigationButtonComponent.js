@@ -48,7 +48,7 @@ export class NavigationButtonComponent {
     }
 
     render(currentIndex) {
-        this.#button = createElement('button', {});
+        this.#button = createElement('button', {class: "quiz-submit-button"});
         this.update(currentIndex);
 
         this.#button.addEventListener('click', () => {

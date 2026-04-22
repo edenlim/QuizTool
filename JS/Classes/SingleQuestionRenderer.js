@@ -22,11 +22,12 @@ export class SingleQuestionRenderer extends QuizRenderer {
         const timerComponent = this.createTimerElement();
         const questionElement = this.createQuestionElement();
         const answerElement = this.createAnswerElement();
-        const mainContentElement = createElement('div', { children: [questionElement, answerElement] });
+        const mainContentElement = createElement('div', { children: [questionElement, answerElement], class: 'quiz-question-block' });
         const navigationElement = this.createNavigationButtons();
-        const test = createElement('div', {text: "IF THIS HAS A RED BACKGROUND, THEN THE WIDGET HAS FAILED IN ITS CSS ISOLATION", class: ["test"]})
+        // const test = createElement('div', {text: "IF THIS HAS A RED BACKGROUND, THEN THE WIDGET HAS FAILED IN ITS CSS ISOLATION", class: ["test"]})
+        // const wrapperElement = createElement('div', { children: [test, timerComponent, mainContentElement, navigationElement ].filter(Boolean), class: ["quiz-single-container", "quiz-container"] });
+        const wrapperElement = createElement('div', { children: [timerComponent, mainContentElement, navigationElement ].filter(Boolean), class: ["quiz-single-container", "quiz-container"] });
 
-        const wrapperElement = createElement('div', { children: [test, mainContentElement, navigationElement, timerComponent].filter(Boolean), class: ["quiz-single-container", "quiz-container"] });
         this.shadowRoot.appendChild(wrapperElement);
     }
 

@@ -1,7 +1,13 @@
-
+@font-face {
+    font-family: "MontserratBlack";
+    src: url("../Resources/Montserrat_Black.otf") format("opentype");
+    font-weight: 900;
+    font-style: normal;
+}
 
 html {
     background: #999;
+
 }
 
 p, h1 {
