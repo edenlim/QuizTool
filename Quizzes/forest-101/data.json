@@ -1,0 +1,181 @@
+{
+    "custom_styling": {
+        "enabled": true,
+        "endpoint": "forest_style.css"
+    },
+    "meta":{
+        "name": "forest-101",
+        "content": {
+            "timer": {
+                "enabled": true,
+                "class": "forest-timer"
+            },
+            "pagination":{
+                "enabled": false,
+                "type": "nummerated",
+                "class": "forest-pagination"
+            },
+            "multiquestion": {
+                "enabled": true,
+                "skippable": true,
+                "backtrackable": true
+            }
+        },
+        "data": {
+            "score": { 
+                "enabled": true
+            },
+            "weight": {
+                "enabled": true,
+                "axes": [{
+                    "value": "Expert Arborist",
+                    "content": "Your choices show a focus on tree health, growth ring studies, and canopy preservation.",
+                    "url": "./Redirects/arborist.html",
+                    "button_value": "Open Field Journal"
+                },{
+                    "value": "Wild Forager",
+                    "content": "Your choices show a strong instinct for finding edible plants, mushrooms, and seasonal harvests.",
+                    "url": "./Redirects/forager.html",
+                    "button_value": "Open Field Journal"
+                }]
+            }
+        }
+    },
+    "questions": [
+        {
+            "question": {
+                "value": "Which forest type is known as 'taiga' and consists primarily of cone-bearing needle-leaved evergreen trees?",
+                "hint": null,
+                "class": "forest-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"Temperate Deciduous Forest",
+                    "axes": null
+                },{
+                    "value":"Boreal Forest",
+                    "axes": null
+                },{
+                    "value":"Tropical Rainforest",
+                    "axes": null
+                },{
+                    "value":"Mediterranean Forest",
+                    "axes": null
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "forest-answers",
+                "correct_answers": [1]
+            },
+            "meta": {
+                "type": "boolean"
+            }
+        },
+        {
+            "question": {
+                "value": "What is the primary role of mycorrhizal fungi networks in a forest ecosystem?",
+                "hint": null,
+                "class": "forest-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"Decomposing fallen logs into soil nutrients",
+                    "axes": null
+                },{
+                    "value":"Connecting tree root networks to share water and signals",
+                    "axes": null
+                },{
+                    "value":"Preventing insect infestations in soft bark",
+                    "axes": null
+                },{
+                    "value":"Filtering heavy rainfall before it reaches aquifers",
+                    "axes": null
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "forest-answers",
+                "correct_answers": [1]
+            },
+            "meta": {
+                "type": "boolean"
+            }
+        },
+        {
+            "question": {
+                "value": "If you came across a clearing in the woods, how would you spend your time?",
+                "hint": null,
+                "class": "forest-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"Studying the growth patterns and health of ancient canopy trees",
+                    "axes": [{
+                        "axis": 0,
+                        "weight": 3
+                    }]
+                },{
+                    "value":"Searching the damp soil for edible chanterelles and wild berries",
+                    "axes": [{
+                        "axis": 1,
+                        "weight": 3
+                    }]
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "forest-answers",
+                "correct_answers": true
+            },
+            "meta": {
+                "type": "weighted"
+            }
+        },
+        {
+            "question": {
+                "value": "Which tool is most essential in your field pack?",
+                "hint": null,
+                "class": "forest-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"An increment borer to extract core samples and measure tree rings",
+                    "axes": [{
+                        "axis": 0,
+                        "weight": 3
+                    }]
+                },{
+                    "value":"A hand-woven harvesting basket and regional foraging guide",
+                    "axes": [{
+                        "axis": 1,
+                        "weight": 3
+                    }]
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "forest-answers",
+                "correct_answers": true
+            },
+            "meta": {
+                "type": "weighted"
+            }
+        }
+    ],
+    "results": {
+        "heading": {
+            "class": "forest-results-heading"
+        },
+        "retry": {
+            "value": "Re-enter Forest",
+            "enabled": true,
+            "class": "forest-results-retry"
+        },
+        "link": {
+            "enabled": true,
+            "value": "Leave Canopy",
+            "url": "./",
+            "class": "forest-results-link"
+        },
+        "weighted_redirect": {
+            "enabled": true
+        }
+    }
+}

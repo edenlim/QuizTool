@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submarine Viewport - Reef Conservator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #02090f;
+            color: #a7f3d0;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        /* Bubble Background Animation */
+        .bubble-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, rgba(52, 211, 153, 0.05) 5px, transparent 5px),
+                              radial-gradient(circle, rgba(52, 211, 153, 0.03) 10px, transparent 10px);
+            background-size: 100px 100px, 150px 150px;
+            animation: rise 12s linear infinite;
+        }
+        @keyframes rise {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 30px -300px, -50px -400px; }
+        }
+        /* Porthole Container */
+        .porthole {
+            width: 480px;
+            height: 480px;
+            border-radius: 50%;
+            border: 22px solid #142f29; /* Double bolted thick emerald-metal rim */
+            outline: 4px solid #34d399;
+            background: radial-gradient(circle, #093024 30%, #031410 100%);
+            box-shadow: 0 0 40px rgba(52, 211, 153, 0.3),
+                        inset 0 0 50px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 10;
+        }
+        /* Bolts on porthole rim */
+        .porthole::before {
+            content: "•   •   •   •   •   •   •   •";
+            position: absolute;
+            font-size: 2.2rem;
+            color: #051410;
+            letter-spacing: 1.5rem;
+            width: 90%;
+            height: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            pointer-events: none;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.1);
+        }
+        h1 {
+            font-size: 1.8rem;
+            margin: 0 0 0.5rem 0;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+            letter-spacing: 0.05em;
+        }
+        .subtitle {
+            color: #f472b6;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.25rem;
+        }
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #e6fcf5;
+            margin: 0 0 1.5rem 0;
+            max-width: 320px;
+        }
+        /* Gauge display */
+        .gauge-container {
+            width: 200px;
+            height: 6px;
+            background: rgba(52, 211, 153, 0.15);
+            border-radius: 100px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(52, 211, 153, 0.2);
+        }
+        .gauge-fill {
+            width: 92%;
+            height: 100%;
+            background: linear-gradient(90deg, #34d399, #f472b6);
+            box-shadow: 0 0 8px #34d399;
+        }
+        button {
+            background: transparent;
+            border: 2px solid #f472b6;
+            border-radius: 30px;
+            color: #f472b6;
+            padding: 0.6rem 1.8rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+        }
+        button:hover {
+            background: #f472b6;
+            color: #02090f;
+            box-shadow: 0 0 15px rgba(244, 114, 182, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="bubble-bg"></div>
+
+    <div class="porthole">
+        <h1>REEF CONSERVATOR</h1>
+        <div class="subtitle">Eco Health Score: 98%</div>
+        <p>Your choices indicate a strong commitment to coral restoration, marine sanctuary management, and active protection of fragile shallow-water habitats.</p>
+        
+        <div style="font-size: 0.75rem; margin-bottom: 0.25rem; color: #34d399;">BIODIVERSITY STABILITY</div>
+        <div class="gauge-container">
+            <div class="gauge-fill"></div>
+        </div>
+
+        <button onclick="window.location.href='../index.html'">
+            ASCEND TO SURFACE
+        </button>
+    </div>
+</body>
+</html>

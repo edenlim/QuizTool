@@ -60,16 +60,20 @@ export class QuizState {
 
     calculateScore(){
         this.#answersCache.forEach(answers => {
+            if (!answers) return;
             const selectedValues = answers.selectedValues
             const choices = answers.values;
 
             selectedValues.forEach(chosenAnswerIndex =>{
-                const chosenAxes = choices[selectedValues].axes
-                chosenAxes.forEach(axisInfo =>{
-                    const axisIndex = axisInfo.axis;
-                    const axisWeight = axisInfo.weight;
-                    this.#axesScores[axisIndex] += axisWeight;
-                })
+                const idx = parseInt(chosenAnswerIndex, 10);
+                const choice = choices[idx];
+                if (choice && Array.isArray(choice.axes)) {
+                    choice.axes.forEach(axisInfo =>{
+                        const axisIndex = axisInfo.axis;
+                        const axisWeight = axisInfo.weight;
+                        this.#axesScores[axisIndex] += axisWeight;
+                    })
+                }
             })
         })
     }

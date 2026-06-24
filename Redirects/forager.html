@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Journal - Wild Forager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Patrick+Hand&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #241d1a;
+            background-image: radial-gradient(circle, rgba(161, 98, 7, 0.15) 0%, rgba(38, 20, 13, 0.8) 100%),
+                              repeating-linear-gradient(45deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 2px, transparent 2px, transparent 10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+            font-family: 'Patrick Hand', cursive;
+            color: #4a342e;
+            box-sizing: border-box;
+        }
+
+        /* Notebook Container styling */
+        .notebook {
+            display: flex;
+            width: 100%;
+            max-width: 860px;
+            height: 560px;
+            background: #fdfaf2;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6), 
+                        inset 0 0 40px rgba(62, 39, 35, 0.2);
+            border: 14px solid #4e342e; /* Warm brown leather cover */
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        /* Page Layout */
+        .page {
+            flex: 1;
+            padding: 2.2rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .left-page {
+            border-right: 1px solid rgba(62, 39, 35, 0.15);
+            background: linear-gradient(90deg, #fcf8f0 93%, #eadecc 100%);
+        }
+
+        .right-page {
+            background: linear-gradient(270deg, #fcf8f0 93%, #eadecc 100%);
+        }
+
+        /* Binder ring middle gutter */
+        .binding {
+            width: 22px;
+            background: linear-gradient(90deg, #cfc0ad, #b8a792, #cfc0ad);
+            position: relative;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.25);
+            flex-shrink: 0;
+        }
+
+        .ring {
+            position: absolute;
+            width: 34px;
+            height: 12px;
+            background: linear-gradient(to bottom, #eae0d5, #8d6e63, #4e342e);
+            border-radius: 6px;
+            left: -6px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+        }
+        .ring:nth-child(1) { top: 40px; }
+        .ring:nth-child(2) { top: 140px; }
+        .ring:nth-child(3) { top: 240px; }
+        .ring:nth-child(4) { top: 340px; }
+        .ring:nth-child(5) { top: 440px; }
+
+        /* Typography & elements */
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            margin: 0 0 0.5rem 0;
+            color: #a16207;
+            border-bottom: 2px dashed rgba(161, 98, 7, 0.2);
+            padding-bottom: 0.2rem;
+        }
+
+        .journal-header {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #795548;
+            margin-bottom: 1rem;
+            font-family: 'Architects Daughter', sans-serif;
+        }
+
+        .sketch-box {
+            border: 1px dashed rgba(62, 39, 35, 0.4);
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .sketch-svg {
+            width: 80px;
+            height: 80px;
+            fill: none;
+            stroke: #a16207;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .meta-stats {
+            font-size: 0.95rem;
+            color: #5d4037;
+            margin-top: 0.5rem;
+            line-height: 1.4;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin: 0 0 1rem 0;
+            color: #3e2723;
+        }
+
+        .checklist {
+            margin: 0.5rem 0;
+            padding-left: 0.5rem;
+            list-style: none;
+        }
+
+        .checklist li {
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chk-box {
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid #a16207;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: #a16207;
+            font-weight: bold;
+        }
+
+        /* Handwritten exit button */
+        .btn-handdrawn {
+            background: transparent;
+            border: 2px solid #5d4037;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; /* Organic hand-drawn look */
+            color: #3e2723;
+            padding: 0.5rem 1.5rem;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            align-self: flex-start;
+            margin-top: 1rem;
+            box-shadow: 2px 3px 5px rgba(0,0,0,0.15);
+        }
+
+        .btn-handdrawn:hover {
+            transform: scale(1.03) rotate(-1deg);
+            background: rgba(93, 64, 55, 0.08);
+            border-color: #a16207;
+            color: #a16207;
+        }
+
+        /* Responsive scaling */
+        @media (max-width: 900px) {
+            .notebook {
+                flex-direction: column;
+                height: auto;
+                max-width: 480px;
+            }
+            .left-page {
+                border-right: none;
+                border-bottom: 1px dashed rgba(62, 39, 35, 0.15);
+                background: #fdfaf2;
+            }
+            .right-page {
+                background: #fdfaf2;
+            }
+            .binding {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook">
+        <!-- Left Page -->
+        <div class="page left-page">
+            <div>
+                <div class="journal-header">LOG: FORAGING DIARY</div>
+                <h1>WILD FORAGER</h1>
+                
+                <div class="sketch-box">
+                    <svg class="sketch-svg" viewBox="0 0 24 24">
+                        <!-- Handdrawn styled Mushroom SVG -->
+                        <path d="M4 12 C4 6 20 6 20 12 Z" />
+                        <path d="M10 12 V20 C10 21 14 21 14 20 V12" />
+                        <path d="M6 12 L12 15 L18 12" stroke-dasharray="1 1" />
+                    </svg>
+                    <div class="meta-stats">
+                        <strong>Classification:</strong> Understory Botanist<br>
+                        <strong>Yield Cataloged:</strong> 94 Species
+                    </div>
+                </div>
+            </div>
+            
+            <p style="font-style: italic;">"Discovered several rich patches of Cantharellus cibarius near rotting birch tree logs. Gills are well-defined; yellow pigment is deep. Gathered gently with wicker weave basket."</p>
+        </div>
+
+        <!-- Binding Gutter -->
+        <div class="binding">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+        </div>
+
+        <!-- Right Page -->
+        <div class="page right-page">
+            <div>
+                <div class="journal-header">DIRECTIVES & SUSTAINABILITY</div>
+                <h1>UNDERSTORY GATHERING</h1>
+                
+                <p>Your choices show a strong instinct for finding edible plants, mushrooms, and seasonal harvests. Foragers are responsible for cataloging edible plants, studying spore prints, and practicing ethical harvesting methods.</p>
+                
+                <div style="font-weight: bold; margin-bottom: 0.3rem; color: #a16207;">REQUIRED GEAR:</div>
+                <ul class="checklist">
+                    <li><span class="chk-box">✓</span> Breathable Wicker Basket</li>
+                    <li><span class="chk-box">✓</span> Fungi Brush & Pocket Blade</li>
+                    <li><span class="chk-box">✓</span> Regional Identification Guides</li>
+                    <li><span class="chk-box">✓</span> Linen Dehydration Sacks</li>
+                </ul>
+            </div>
+
+            <button class="btn-handdrawn" onclick="window.location.href='../index.html'">
+                ASCEND FROM CANOPY
+            </button>
+        </div>
+    </div>
+</body>
+</html>

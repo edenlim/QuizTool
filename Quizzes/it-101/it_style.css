@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap');
+
+.quiz-container *, .quiz-results-container * {
+    box-sizing: border-box;
+}
+
+/* Terminal Theme Variables */
+.quiz-container, .quiz-results-container {
+    --bg-terminal: #0a0b0d;
+    --border-cli: #2a2d35;
+    --accent-green: #00ff66;
+    --accent-dim: #008833;
+    --text-cli: #dcdcdc;
+    --text-green: #a3e635;
+    --console-header: #1a1d24;
+}
+
+/* Base Container / Terminal Window */
+.quiz-container, .quiz-results-container {
+    background-color: var(--bg-terminal) !important;
+    border: 1px solid var(--border-cli) !important;
+    border-radius: 8px;
+    padding: 3.5rem 2rem 2rem 2rem !important; /* Top padding is larger to accommodate console header */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    font-family: 'Fira Code', monospace !important;
+    color: var(--text-cli) !important;
+    max-width: 750px;
+    width: 90%;
+    margin: 2rem auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    box-sizing: border-box;
+}
+
+/* Terminal Title Bar / Header Window Controls */
+.quiz-container::before, .quiz-results-container::before {
+    content: "● ● ●    developer_console.sh";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1.8rem;
+    background: var(--console-header);
+    border-bottom: 1px solid var(--border-cli);
+    border-radius: 8px 8px 0 0;
+    padding-left: 1rem;
+    line-height: 1.8rem;
+    font-size: 0.75rem;
+    color: #4b5563;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+}
+
+/* Reposition Process Timer */
+.it-timer.quiz-timer {
+    position: absolute !important;
+    top: 0.3rem !important;
+    right: 1rem !important;
+    margin: 0 !important;
+    z-index: 10;
+}
+
+.it-timer.quiz-timer p {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    color: var(--accent-green) !important;
+    font-family: 'Fira Code', monospace !important;
+    margin: 0 !important;
+    line-height: 1.2rem !important;
+}
+
+.it-timer.quiz-timer p::before {
+    content: "EXEC_TIME: ";
+    opacity: 0.7;
+}
+
+/* Question Code Blocks */
+.it-question.quiz-question {
+    background: #111216;
+    border: 1px solid #1f2229;
+    border-left: 3px solid var(--accent-green);
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0.5rem;
+}
+
+.it-question.quiz-question p {
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    color: var(--text-cli) !important;
+    margin: 0 !important;
+    font-family: 'Fira Code', monospace !important;
+    white-space: pre-wrap;
+}
+
+.it-question.quiz-question p::before {
+    content: "$ cat question.txt\n";
+    color: #4b5563;
+    font-size: 0.8rem;
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+/* Answers stack */
+.it-answers.quiz-answers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    margin: 0 !important;
+}
+
+/* Options / Labels */
+.it-answers.quiz-answer {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 0.75rem 1rem !important;
+    font-size: 1rem !important;
+    color: #9ca3af;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin: 0 !important;
+    font-family: 'Fira Code', monospace !important;
+    box-sizing: border-box;
+}
+
+.it-answers.quiz-answer:hover {
+    background: rgba(0, 255, 102, 0.05) !important;
+    border-color: rgba(0, 255, 102, 0.2) !important;
+    color: var(--accent-green) !important;
+}
+
+/* Custom CLI Radio Button */
+.it-answers.quiz-answer input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: transparent;
+    margin: 0 1rem 0 0 !important;
+    width: 1.1rem !important;
+    height: 1.1rem !important;
+    border: 1.5px solid #4b5563;
+    border-radius: 3px !important; /* Square terminal checkboxes */
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    align-self: center;
+    transition: 0.1s border-color ease;
+}
+
+.it-answers.quiz-answer input[type="radio"]::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--accent-green);
+    transform: scale(0);
+    transition: 0.1s transform ease;
+    box-shadow: 0 0 5px var(--accent-green);
+}
+
+.it-answers.quiz-answer input[type="radio"]:checked {
+    border-color: var(--accent-green);
+}
+
+.it-answers.quiz-answer input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+/* Selected option row */
+.it-answers.quiz-answer:has(input[type="radio"]:checked) {
+    background: rgba(0, 255, 102, 0.08) !important;
+    border-color: var(--accent-green) !important;
+    color: var(--accent-green) !important;
+}
+
+/* IT Submit button at the bottom of Multi-Question list */
+button.quiz-submit-button {
+    background: transparent !important;
+    border: 1.5px solid var(--accent-green) !important;
+    border-radius: 4px !important;
+    color: var(--accent-green) !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    padding: 0.75rem 2rem !important;
+    height: auto !important;
+    min-width: 150px;
+    align-self: center;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-family: 'Fira Code', monospace !important;
+}
+
+button.quiz-submit-button:hover {
+    background: var(--accent-green) !important;
+    color: var(--bg-terminal) !important;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+    transform: translateY(-1px);
+}
+
+button.quiz-submit-button:active {
+    transform: translateY(0);
+}
+
+/* Results Component Styling */
+.results-score-box {
+    text-align: center;
+    background: #111216;
+    border: 1px solid #1f2229;
+    border-radius: 4px;
+    padding: 2.2rem;
+}
+
+.results-score-box h3.it-results-heading {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-green);
+    margin: 0 0 0.8rem 0;
+    font-family: 'Fira Code', monospace !important;
+}
+
+.results-score-box h3.it-results-heading::before {
+    content: "$ ./print_results.py --score\n";
+    color: #4b5563;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+}
+
+.results-score-box p {
+    font-size: 1.25rem !important;
+    color: var(--text-cli) !important;
+    margin: 0 !important;
+    font-family: 'Fira Code', monospace !important;
+}
+
+/* Results Buttons Layout */
+.quiz-results-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.quiz-results-buttons button {
+    background: transparent !important;
+    border: 1.5px solid var(--accent-green) !important;
+    border-radius: 4px !important;
+    color: var(--accent-green) !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    padding: 0.75rem 2rem !important;
+    height: auto !important;
+    min-width: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-family: 'Fira Code', monospace !important;
+}
+
+.quiz-results-buttons button:hover {
+    background: var(--accent-green) !important;
+    color: var(--bg-terminal) !important;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+}

@@ -1,0 +1,333 @@
+@import url('https://fonts.googleapis.com/css2?family=Gentium+Book+Basic:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,500;0,700;1,400&display=swap');
+
+.quiz-container *, .quiz-results-container * {
+    box-sizing: border-box;
+}
+
+/* Forest Theme Variables */
+.quiz-container, .quiz-results-container {
+    --bg-forest: #0c190a;
+    --card-wood: rgba(255, 255, 255, 0.03);
+    --border-leaf: #3f6212;
+    --leaf-green: #65a30d;
+    --gold-sun: #eab308;
+    --glow-leaf: rgba(101, 163, 13, 0.2);
+    --text-foliage: #ecfdf5;
+    --text-bark: #a78bfa;
+    --text-moss: #a3e635;
+}
+
+/* Base Container & Card Design with Foliage Rounded Edges and Falling Leaves Background Animation */
+.quiz-container, .quiz-results-container {
+    background-color: var(--bg-forest) !important;
+    background-image: 
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%2365a30d' opacity='0.08'><path d='M12 2 C16 6 18 10 18 14 C18 18 14 20 12 20 C10 20 6 18 6 14 C6 10 8 6 12 2 Z' transform='rotate(15,12,12)'/></svg>"),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 24 24' fill='%23eab308' opacity='0.05'><path d='M12 2 C16 6 18 10 18 14 C18 18 14 20 12 20 C10 20 6 18 6 14 C6 10 8 6 12 2 Z' transform='rotate(-35,12,12)'/></svg>"),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 24 24' fill='%234d7c0f' opacity='0.11'><path d='M12 2 C16 6 18 10 18 14 C18 18 14 20 12 20 C10 20 6 18 6 14 C6 10 8 6 12 2 Z' transform='rotate(45,12,12)'/></svg>"),
+        linear-gradient(135deg, #0d1e0a 0%, #040903 100%) !important;
+    background-size: 130px 130px, 190px 190px, 100px 100px, 100% 100% !important;
+    border: 2px solid var(--border-leaf) !important;
+    border-radius: 40px 15px 40px 15px; /* Leaf matched organic shape */
+    padding: 3.5rem 2.5rem 2.5rem 2.5rem !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85),
+                inset 0 0 35px rgba(101, 163, 13, 0.08);
+    font-family: 'Lora', serif !important;
+    color: var(--text-foliage) !important;
+    max-width: 800px;
+    width: 90%;
+    margin: 2rem auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+    transition: all 0.3s ease;
+    animation: fall-leaves 25s linear infinite, forest-pulse 8s ease-in-out infinite;
+    box-sizing: border-box;
+}
+
+/* Keyframes for falling leaves background translation */
+@keyframes fall-leaves {
+    0% {
+        background-position: 0 0, 0 0, 0 0, 0 0;
+    }
+    100% {
+        background-position: 80px 400px, -150px 500px, 50px 300px, 0 0;
+    }
+}
+
+/* Solar/Forest glow cycles keyframe */
+@keyframes forest-pulse {
+    0%, 100% {
+        border-color: var(--border-leaf);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85), 0 0 15px rgba(101, 163, 13, 0.05);
+    }
+    50% {
+        border-color: var(--leaf-green);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9), 0 0 28px rgba(163, 230, 53, 0.15);
+    }
+}
+
+.quiz-question-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+/* Float Forest leaf badge timer positioned top-center */
+.forest-timer.quiz-timer {
+    position: absolute !important;
+    top: 1.25rem !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    right: auto !important;
+    margin: 0 !important;
+    background: rgba(101, 163, 13, 0.12);
+    border: 1px solid var(--leaf-green);
+    border-radius: 50px 0px 50px 0px; /* Leaf shape */
+    padding: 0.3rem 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 0 12px var(--glow-leaf);
+    z-index: 10;
+}
+
+.forest-timer.quiz-timer::before {
+    content: "🍃";
+    font-size: 0.85rem;
+}
+
+.forest-timer.quiz-timer p {
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    color: var(--text-moss) !important;
+    margin: 0 !important;
+    font-family: 'Lora', serif !important;
+    letter-spacing: 0.05em;
+    line-height: 1 !important;
+}
+
+/* Question Styling */
+.forest-question.quiz-question {
+    padding-bottom: 1rem;
+    border-bottom: 2px dashed rgba(101, 163, 13, 0.15);
+    margin-top: 1rem;
+}
+
+.forest-question.quiz-question p {
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+    color: #fff !important;
+    margin: 0 !important;
+    font-family: 'Lora', serif !important;
+}
+
+/* Answers block */
+.forest-answers.quiz-answers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0 !important;
+}
+
+/* Options / Labels styled like soft forest canopy cards */
+.forest-answers .quiz-answer {
+    display: flex;
+    align-items: center;
+    background: var(--card-wood);
+    border: 1px solid rgba(101, 163, 13, 0.25);
+    border-radius: 12px;
+    padding: 1rem 1.35rem;
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    color: var(--text-foliage);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    margin: 0 !important;
+    font-family: 'Lora', serif !important;
+}
+
+.forest-answers .quiz-answer:hover {
+    background: rgba(101, 163, 13, 0.05);
+    border-color: var(--leaf-green);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(101, 163, 13, 0.12);
+}
+
+/* Leaf-shaped radio buttons & checkboxes */
+.forest-answers .quiz-answer input[type="radio"],
+.forest-answers .quiz-answer input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: transparent;
+    margin: 0 1.2rem 0 0 !important;
+    width: 1.35rem !important;
+    height: 1.35rem !important;
+    border: 2px solid rgba(101, 163, 13, 0.5);
+    border-radius: 80% 0 80% 0; /* Leaf-shaped */
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    align-self: center;
+    transition: 0.2s all;
+    transform: rotate(45deg); /* Tilted upwards */
+}
+
+.forest-answers .quiz-answer input[type="radio"]::before,
+.forest-answers .quiz-answer input[type="checkbox"]::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 80% 0 80% 0;
+    transform: scale(0);
+    transition: 0.15s transform ease;
+    background-color: var(--text-moss);
+    box-shadow: 0 0 5px var(--text-moss);
+}
+
+.forest-answers .quiz-answer input[type="radio"]:checked,
+.forest-answers .quiz-answer input[type="checkbox"]:checked {
+    border-color: var(--text-moss);
+    box-shadow: 0 0 8px rgba(163, 230, 53, 0.2);
+}
+
+.forest-answers .quiz-answer input[type="radio"]:checked::before,
+.forest-answers .quiz-answer input[type="checkbox"]:checked::before {
+    transform: scale(1);
+}
+
+/* Selected option row state matching both inputs */
+.forest-answers .quiz-answer:has(input[type="radio"]:checked),
+.forest-answers .quiz-answer:has(input[type="checkbox"]:checked) {
+    background: rgba(101, 163, 13, 0.05);
+    border-color: var(--text-moss);
+    color: #fff;
+}
+
+/* Forest submit button at bottom */
+button.quiz-submit-button {
+    background: transparent !important;
+    border: 2px solid var(--leaf-green) !important;
+    border-radius: 40px 5px 40px 5px !important; /* Leaf shape matched buttons */
+    color: var(--text-moss) !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    padding: 0.8rem 2.2rem !important;
+    height: auto !important;
+    min-width: 150px;
+    align-self: center;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-family: 'Lora', serif !important;
+}
+
+button.quiz-submit-button:hover {
+    background: var(--leaf-green) !important;
+    color: #0c190a !important;
+    box-shadow: 0 0 15px var(--glow-leaf);
+    transform: translateY(-2px);
+}
+
+button.quiz-submit-button:active {
+    transform: translateY(0);
+}
+
+/* Results Component Styling */
+.results-score-box {
+    text-align: center;
+    background: var(--card-wood);
+    border: 1px solid var(--border-leaf);
+    border-radius: 20px;
+    padding: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.results-score-box h3.forest-results-heading {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-moss);
+    margin: 0 0 0.8rem 0;
+    font-family: 'Lora', serif !important;
+}
+
+.results-score-box p {
+    font-size: 1.25rem !important;
+    color: var(--text-foliage) !important;
+    margin: 0 !important;
+    font-family: 'Lora', serif !important;
+}
+
+/* Results Weight Styling */
+.results-weight-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+.results-weight-box .results-weight-box {
+    background: var(--card-wood);
+    border: 1px solid var(--border-leaf);
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+}
+.results-weight-box h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.3rem;
+    color: var(--text-moss);
+    font-family: 'Lora', serif !important;
+}
+.results-weight-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.results-weight-list li {
+    font-size: 1.1rem;
+    color: var(--text-foliage);
+    font-family: 'Lora', serif !important;
+}
+
+/* Results Buttons Layout */
+.quiz-results-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.quiz-results-buttons button {
+    background: transparent;
+    border: 2px solid var(--leaf-green);
+    border-radius: 40px 5px 40px 5px;
+    color: var(--text-moss);
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    padding: 0.65rem 1.8rem;
+    height: auto !important;
+    min-width: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-family: 'Lora', serif !important;
+}
+
+.quiz-results-buttons button:hover {
+    background: var(--leaf-green);
+    color: #0c190a;
+    box-shadow: 0 0 15px var(--glow-leaf);
+}
+

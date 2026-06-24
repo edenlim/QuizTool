@@ -20,7 +20,7 @@ export class ResultsComponent {
     calculateScore() {
         let correctCount = 0;
         this.#userAnswers.forEach(answerComponent => {
-            if (answerComponent && answerComponent.isCorrect()) {
+            if (answerComponent && answerComponent.correct_answers !== true && answerComponent.isCorrect()) {
                 correctCount++;
             }
         });

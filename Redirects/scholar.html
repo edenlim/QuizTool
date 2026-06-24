@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperial Archives - Scholar Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #ede2c9;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(197, 168, 128, 0.15) 100%);
+            color: #3c2f1f;
+            font-family: 'Crimson Text', serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        /* Faux Ancient Header */
+        header {
+            background: #e2d2b5;
+            border-bottom: 3px double #c5a880;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            color: #3c2f1f;
+            font-size: 1.15rem;
+            letter-spacing: 0.1em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            font-family: 'Cinzel', serif;
+        }
+        .nav-links span {
+            font-size: 0.8rem;
+            color: #6e5c4a;
+            font-weight: 700;
+        }
+        /* Main Layout */
+        .wrapper {
+            max-width: 1000px;
+            width: 90%;
+            margin: 3rem auto;
+            flex: 1;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+        /* Left Column: Profile Card */
+        .sidebar {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(197, 168, 128, 0.5);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(60, 47, 31, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #c5a880;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 10px rgba(197, 168, 128, 0.2);
+            margin-bottom: 1.5rem;
+        }
+        .rank {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: #3c2f1f;
+            margin: 0.5rem 0;
+            letter-spacing: 0.05em;
+        }
+        .badge {
+            background: rgba(197, 168, 128, 0.2);
+            color: #3c2f1f;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            border: 1px solid rgba(197, 168, 128, 0.4);
+        }
+        /* Right Column: Details Dashboard */
+        .main-content {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(197, 168, 128, 0.5);
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 15px rgba(60, 47, 31, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: #3c2f1f;
+            border-bottom: 1px dashed rgba(197, 168, 128, 0.5);
+            padding-bottom: 0.75rem;
+            margin-top: 0;
+            letter-spacing: 0.05em;
+        }
+        .grid-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(197, 168, 128, 0.3);
+            padding: 1.25rem;
+            border-radius: 6px;
+        }
+        .info-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #3c2f1f;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+        }
+        .info-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #6e5c4a;
+        }
+        .back-btn {
+            background: transparent;
+            border: 1px solid #c5a880;
+            border-radius: 4px;
+            color: #3c2f1f;
+            padding: 0.8rem 2rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.1em;
+            align-self: flex-start;
+            margin-top: 2rem;
+            transition: 0.2s all;
+        }
+        .back-btn:hover {
+            background: #c5a880;
+            color: #ede2c9;
+            box-shadow: 0 4px 10px rgba(197, 168, 128, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">IMPERIAL SCROLL REGISTRY</div>
+        <div class="nav-links">
+            <span>ERA: ALEXANDRIAN ACADEMY</span>
+            <span>ARCHIVE: XII</span>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <div class="sidebar">
+            <div class="avatar">📜</div>
+            <div class="rank">ROYAL SCHOLAR</div>
+            <div class="badge">ACADEMIA ALEXANDRIA</div>
+            <p style="font-size: 0.9rem; color: #6e5c4a; margin-top: 1.5rem; font-style: italic;">Philosophy, trade logic, and historic analysis scores qualify you for royal advisory.</p>
+        </div>
+        <div class="main-content">
+            <div>
+                <h2>ACADEMIC DIRECTIVE CHRONICLE</h2>
+                <p style="line-height: 1.6; font-size: 1.05rem;">Scholar credentials authenticated. Your profile indicates that you favor intellectual growth, trade relations, and documenting history in the great libraries. You prefer resolving disputes through diplomatic discourse rather than armed warfare.</p>
+                
+                <div class="grid-info">
+                    <div class="info-card">
+                        <h4>SCHOLAR DIRECTIVES</h4>
+                        <p>Archive vital historical scrolls, draft international treatises, coordinate educational academies, and counsel monarchs with wise advice.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>REQUIRED ACCESSORIES</h4>
+                        <p>Write-in papyrus scrolls, custom inkwell, feather quill, and leather satchel.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="back-btn" onclick="window.location.href='../index.html'">
+                EXIT ARCHIVES
+            </button>
+        </div>
+    </div>
+</body>
+</html>

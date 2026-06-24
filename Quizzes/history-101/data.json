@@ -1,0 +1,181 @@
+{
+    "custom_styling": {
+        "enabled": true,
+        "endpoint": "history_style.css"
+    },
+    "meta":{
+        "name": "history-101",
+        "content": {
+            "timer": {
+                "enabled": true,
+                "class": "history-timer"
+            },
+            "pagination":{
+                "enabled": true,
+                "type": "nummerated",
+                "class": "history-pagination"
+            },
+            "multiquestion": {
+                "enabled": false,
+                "skippable": true,
+                "backtrackable": true
+            }
+        },
+        "data": {
+            "score": { 
+                "enabled": true
+            },
+            "weight": {
+                "enabled": true,
+                "axes": [{
+                    "value": "Centurion",
+                    "content": "Roman Centurion Legacy Activated.",
+                    "url": "./Redirects/centurion.html",
+                    "button_value": "Enter Centurion Archives"
+                },{
+                    "value": "Scholar",
+                    "content": "Royal Scholar Legacy Activated.",
+                    "url": "./Redirects/scholar.html",
+                    "button_value": "Enter Scholar Archives"
+                }]
+            }
+        }
+    },
+    "questions": [
+        {
+            "question": {
+                "value": "In which year did the Western Roman Empire fall, traditionally marking the start of the Middle Ages?",
+                "hint": null,
+                "class": "history-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"325 AD",
+                    "axes": null
+                },{
+                    "value":"476 AD",
+                    "axes": null
+                },{
+                    "value":"800 AD",
+                    "axes": null
+                },{
+                    "value":"1453 AD",
+                    "axes": null
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "history-answers-grid",
+                "correct_answers": [1]
+            },
+            "meta": {
+                "type": "boolean"
+            }
+        },
+        {
+            "question": {
+                "value": "Who was the first Emperor of the Roman Empire, ruling from 27 BC until his death in 14 AD?",
+                "hint": null,
+                "class": "history-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"Julius Caesar",
+                    "axes": null
+                },{
+                    "value":"Nero",
+                    "axes": null
+                },{
+                    "value":"Augustus",
+                    "axes": null
+                },{
+                    "value":"Marcus Aurelius",
+                    "axes": null
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "history-answers-grid",
+                "correct_answers": [2]
+            },
+            "meta": {
+                "type": "boolean"
+            }
+        },
+        {
+            "question": {
+                "value": "If you were appointed advisor to a monarch, what would be your primary counsel?",
+                "hint": null,
+                "class": "history-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"Construct fortifications and expand military garrisons",
+                    "axes": [{
+                        "axis": 0,
+                        "weight": 3
+                    }]
+                },{
+                    "value":"Establish academies, libraries, and trade networks",
+                    "axes": [{
+                        "axis": 1,
+                        "weight": 3
+                    }]
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "history-answers-grid",
+                "correct_answers": true
+            },
+            "meta": {
+                "type": "weighted"
+            }
+        },
+        {
+            "question": {
+                "value": "Faced with a rival kingdom's sudden growth, what do you recommend?",
+                "hint": null,
+                "class": "history-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"Launch a pre-emptive strike to secure key trade routes",
+                    "axes": [{
+                        "axis": 0,
+                        "weight": 3
+                    }]
+                },{
+                    "value":"Send diplomats to negotiate alliances and share knowledge",
+                    "axes": [{
+                        "axis": 1,
+                        "weight": 3
+                    }]
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "history-answers-grid",
+                "correct_answers": true
+            },
+            "meta": {
+                "type": "weighted"
+            }
+        }
+    ],
+    "results": {
+        "heading": {
+            "class": "history-results-heading"
+        },
+        "retry": {
+            "value": "Re-explore History",
+            "enabled": true,
+            "class": "history-results-retry"
+        },
+        "link": {
+            "enabled": true,
+            "value": "Back to Archive",
+            "url": "./",
+            "class": "history-results-link"
+        },
+        "weighted_redirect": {
+            "enabled": true
+        }
+    }
+}

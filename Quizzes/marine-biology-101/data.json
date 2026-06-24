@@ -1,0 +1,140 @@
+{
+    "custom_styling": {
+        "enabled": true,
+        "endpoint": "marine_style.css"
+    },
+    "meta":{
+        "name": "marine-biology-101",
+        "content": {
+            "timer": {
+                "enabled": false,
+                "class": "marine-timer"
+            },
+            "pagination":{
+                "enabled": false,
+                "type": "nummerated",
+                "class": "marine-pagination"
+            },
+            "multiquestion": {
+                "enabled": true,
+                "skippable": true,
+                "backtrackable": true
+            }
+        },
+        "data": {
+            "score": { 
+                "enabled": false
+            },
+            "weight": {
+                "enabled": true,
+                "axes": [{
+                    "value": "Deep Diver",
+                    "content": "Bioluminescent radar logs suggest you favor high pressure ocean depths.",
+                    "url": "./Redirects/diver.html",
+                    "button_value": "Open Submarine Viewport"
+                },{
+                    "value": "Reef Conservator",
+                    "content": "Ocean ecology logs suggest you favor shallow water coral protection.",
+                    "url": "./Redirects/conservator.html",
+                    "button_value": "Open Submarine Viewport"
+                },{
+                    "value": "Pelagic Explorer",
+                    "content": "Navigational currents indicate you favor traveling open sea lanes.",
+                    "url": "./Redirects/explorer.html",
+                    "button_value": "Open Submarine Viewport"
+                }]
+            }
+        }
+    },
+    "questions": [
+        {
+            "question": {
+                "value": "If you were equipped with a research vessel, what region would you steer towards?",
+                "hint": null,
+                "class": "marine-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"The pitch-black Mariana Trench to record abyssal life forms",
+                    "axes": [{
+                        "axis": 0,
+                        "weight": 3
+                    }]
+                },{
+                    "value":"The Great Barrier Reef to restore bleaching coral structures",
+                    "axes": [{
+                        "axis": 1,
+                        "weight": 3
+                    }]
+                },{
+                    "value":"The open Pacific current to track migrating whale pods",
+                    "axes": [{
+                        "axis": 2,
+                        "weight": 3
+                    }]
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "marine-answers",
+                "correct_answers": true
+            },
+            "meta": {
+                "type": "weighted"
+            }
+        },
+        {
+            "question": {
+                "value": "Which equipment unit do you inspect first before a descent?",
+                "hint": null,
+                "class": "marine-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"Heavy-pressure titanium dive suit hull seals",
+                    "axes": [{
+                        "axis": 0,
+                        "weight": 3
+                    }]
+                },{
+                    "value":"Sea grass nursery filtration and pH-stabilization arrays",
+                    "axes": [{
+                        "axis": 1,
+                        "weight": 3
+                    }]
+                },{
+                    "value":"Acoustic telemetry pingers and sonar mapping arrays",
+                    "axes": [{
+                        "axis": 2,
+                        "weight": 3
+                    }]
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "marine-answers",
+                "correct_answers": true
+            },
+            "meta": {
+                "type": "weighted"
+            }
+        }
+    ],
+    "results": {
+        "heading": {
+            "class": "marine-results-heading"
+        },
+        "retry": {
+            "value": "Dive Again",
+            "enabled": true,
+            "class": "marine-results-retry"
+        },
+        "link": {
+            "enabled": true,
+            "value": "Ascend to Surface",
+            "url": "./",
+            "class": "marine-results-link"
+        },
+        "weighted_redirect": {
+            "enabled": true
+        }
+    }
+}

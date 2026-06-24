@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+.quiz-container *, .quiz-results-container * {
+    box-sizing: border-box;
+}
+
+/* Main Theme Variables */
+.quiz-container, .quiz-results-container {
+    --bg-parchment: #f4edd8;
+    --border-gold: #c5a880;
+    --gold-glow: #e5c490;
+    --text-dark: #3c2f1f;
+    --text-muted: #6e5c4a;
+    --card-bg: rgba(255, 255, 255, 0.4);
+    --hover-bg: #eae0c3;
+    --shadow-color: rgba(60, 47, 31, 0.15);
+}
+
+/* Base Container & Card Design */
+.quiz-container, .quiz-results-container {
+    background-color: var(--bg-parchment);
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, rgba(220, 205, 175, 0.25) 100%);
+    border: 3px double var(--border-gold);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 15px 35px var(--shadow-color),
+                inset 0 0 40px rgba(139, 107, 72, 0.08);
+    font-family: 'Crimson Text', serif !important;
+    color: var(--text-dark) !important;
+    max-width: 800px;
+    width: 90%;
+    margin: 2rem auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+/* Restructuring the layout order using CSS Flexbox */
+.quiz-nav-buttons {
+    order: 1 !important; /* Move navigation to the top! */
+    border-bottom: 1px solid rgba(197, 168, 128, 0.3);
+    padding-bottom: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.quiz-question-block {
+    order: 2 !important; /* Question & answers in the middle */
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.history-timer.quiz-timer {
+    order: 3 !important; /* Move timer to the bottom! */
+    position: static !important; /* Override absolute default */
+    align-self: flex-end;
+    background: rgba(197, 168, 128, 0.15);
+    border: 1px solid var(--border-gold);
+    border-radius: 4px;
+    padding: 0.3rem 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+}
+
+.history-timer.quiz-timer::before {
+    content: "⏳";
+    font-size: 0.85rem;
+    color: var(--text-dark);
+}
+
+.history-timer.quiz-timer p {
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    color: var(--text-dark) !important;
+    margin: 0 !important;
+    font-family: 'Cinzel', serif !important;
+    letter-spacing: 0.05em;
+    line-height: 1 !important;
+}
+
+/* Question Styling */
+.history-question.quiz-question {
+    text-align: center;
+    border-bottom: 1px dashed rgba(197, 168, 128, 0.5);
+    padding-bottom: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.history-question.quiz-question p {
+    font-size: 1.45rem !important;
+    font-weight: 700 !important;
+    font-style: italic;
+    line-height: 1.4 !important;
+    color: var(--text-dark) !important;
+    margin: 0 !important;
+    font-family: 'Crimson Text', serif !important;
+}
+
+/* Answers block rearranged as a 2x2 grid */
+.history-answers-grid.quiz-answers {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem !important;
+    width: 100%;
+    margin: 0 !important;
+}
+
+/* Options / Labels styled like old parchment labels */
+.history-answers-grid .quiz-answer {
+    display: flex;
+    align-items: center;
+    background: var(--card-bg);
+    border: 1px solid rgba(197, 168, 128, 0.4);
+    border-radius: 6px;
+    padding: 1rem;
+    font-size: 1.15rem !important;
+    font-weight: 600 !important;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+    margin: 0 !important;
+    font-family: 'Crimson Text', serif !important;
+}
+
+.history-answers-grid .quiz-answer:hover {
+    background: var(--hover-bg);
+    border-color: var(--border-gold);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+/* Vintage Radio Button style */
+.history-answers-grid .quiz-answer input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #fff;
+    margin: 0 0.8rem 0 0 !important;
+    width: 1.2rem !important;
+    height: 1.2rem !important;
+    border: 1px solid var(--border-gold);
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    align-self: center;
+}
+
+.history-answers-grid .quiz-answer input[type="radio"]::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    transform: scale(0);
+    transition: 0.15s transform ease;
+    background-color: var(--text-dark);
+}
+
+.history-answers-grid .quiz-answer input[type="radio"]:checked {
+    border-color: var(--text-dark);
+    background-color: #fdfaf2;
+}
+
+.history-answers-grid .quiz-answer input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+/* Selected Label State */
+.history-answers-grid .quiz-answer:has(input[type="radio"]:checked) {
+    background: #fdfaf2;
+    border: 2px solid var(--border-gold);
+    box-shadow: inset 0 0 5px rgba(197, 168, 128, 0.2);
+}
+
+/* Classical Styling for Navigation Buttons at the Top */
+.quiz-nav-buttons button.quiz-submit-button {
+    background: transparent;
+    border: 1px solid var(--border-gold);
+    border-radius: 4px;
+    color: var(--text-dark);
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    padding: 0.5rem 1.5rem;
+    height: auto !important;
+    min-width: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-family: 'Cinzel', serif !important;
+    letter-spacing: 0.1em;
+}
+
+.quiz-nav-buttons button.quiz-submit-button:hover:not(:disabled) {
+    background: var(--border-gold);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(197, 168, 128, 0.3);
+}
+
+.quiz-nav-buttons button.quiz-submit-button:disabled {
+    border-color: rgba(197, 168, 128, 0.3);
+    color: var(--text-muted);
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Results Component Styling */
+.results-score-box {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 1rem;
+}
+
+.results-score-box h3.history-results-heading {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0 0 0.75rem 0;
+    font-family: 'Cinzel', serif !important;
+    border-bottom: 2px double var(--border-gold);
+    display: inline-block;
+    padding-bottom: 0.3rem;
+}
+
+.results-score-box p {
+    font-size: 1.35rem !important;
+    font-weight: 600 !important;
+    color: var(--text-muted) !important;
+    margin: 0 !important;
+    font-family: 'Crimson Text', serif !important;
+    font-style: italic;
+}
+
+/* Results Weight Styling */
+.results-weight-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+.results-weight-box .results-weight-box {
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+}
+.results-weight-box h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    font-family: 'Cinzel', serif !important;
+    border-bottom: 2px double var(--border-gold);
+    display: inline-block;
+    padding-bottom: 0.2rem;
+}
+.results-weight-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.results-weight-list li {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    font-family: 'Crimson Text', serif !important;
+}
+
+/* Results Buttons Layout */
+.quiz-results-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.quiz-results-buttons button {
+    background: transparent;
+    border: 1px solid var(--border-gold);
+    border-radius: 4px;
+    color: var(--text-dark);
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    padding: 0.6rem 1.8rem;
+    height: auto !important;
+    min-width: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-family: 'Cinzel', serif !important;
+    letter-spacing: 0.08em;
+}
+
+.quiz-results-buttons button:hover {
+    background: var(--border-gold);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(197, 168, 128, 0.3);
+}
+

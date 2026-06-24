@@ -7,11 +7,35 @@
     <link rel="stylesheet" href="CSS/style.css"/>
 </head>
 <body>
-    <h1>Quiz Widget</h1>
-    <div class="quiz-widget" data-quiz-id="math-101"></div>
-    <div class="quiz-widget" data-quiz-id="personality-101"></div>
-    <!-- <div class="quiz-widget" data-quiz-id="No-such-link"></div> -->
-<!--    <div class="test">IF THIS HAS A BLUE BACKGROUND, THEN THE WIDGET HAS FAILED IN ITS CSS ISOLATION</div>-->
+    <div style="max-width: 1200px; margin: 0 auto; padding: 2rem; font-family: sans-serif;">
+        <!-- Main Site Header -->
+        <header style="border-bottom: 2px solid #555; padding-bottom: 1.5rem; margin-bottom: 2rem;">
+            <h1>Faux Mainsite Portal - Quiz Integration Demo</h1>
+            <p>This text is styled by the parent site's global stylesheet (<code>CSS/style.css</code>). All the text should be red.<br> If the appearances change during any injection, this shows that the Quizwidget is affecting the parent's Styling.</p>
+        </header>
+
+        <div style="display: grid; grid-template-columns: 320px 1fr; gap: 3rem;">
+            <!-- Left Sidebar (Main Site Sandbox Demo) -->
+            <aside style="background: #e2e8f0; padding: 1.5rem; border-radius: 8px; height: fit-content; border: 1px solid #cbd5e1; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <h2 style="margin-top: 0; color: #1e293b; border-bottom: 1px solid #cbd5e1; padding-bottom: 0.5rem;">Sidebar Component</h2>
+                <p style="color: inherit; font-size: 0.95rem; line-height: 1.5;">This element represents how the native components should look. No changes to this element should happen!</p>
+                <p>Verify that this paragraph text continues to render in red.</p>
+            </aside>
+
+            <!-- Right Column (Isolated Quiz Widgets) -->
+            <main>
+                <h2 style="margin-top: 0; color: #1e293b; border-bottom: 1px solid #cbd5e1; padding-bottom: 0.5rem; font-family: sans-serif;">Dynamic Embedded Quizzes</h2>
+                <div class="quiz-widget" data-quiz-id="math-101"></div>
+                <div class="quiz-widget" data-quiz-id="history-101"></div>
+                <div class="quiz-widget" data-quiz-id="space-exploration-101"></div>
+                <div class="quiz-widget" data-quiz-id="it-101"></div>
+                <div class="quiz-widget" data-quiz-id="marine-biology-101"></div>
+                <div class="quiz-widget" data-quiz-id="forest-101"></div>
+                <div class="quiz-widget" data-quiz-id="personality-101"></div>
+                <div class="quiz-widget" data-quiz-id="does-not-exists"></div>
+            </main>
+        </div>
+    </div>
     <script type="module" src="./JS/init.js"></script>
 </body>
 </html>

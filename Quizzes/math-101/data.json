@@ -1,19 +1,19 @@
 {
     "custom_styling": {
         "enabled": true,
-        "endpoint": "style.css"
+        "endpoint": "math_style.css"
     },
     "meta":{
         "name": "math-101",
         "content": {
             "timer": {
-                "enabled":true,
-                "class": null
+                "enabled": true,
+                "class": "math-timer"
             },
             "pagination":{
                 "enabled": true,
                 "type": "nummerated",
-                "class": null
+                "class": "math-pagination"
             },
             "multiquestion": {
                 "enabled": false,
@@ -36,7 +36,7 @@
             "question": {
                 "value": "What is 1 + 1?",
                 "hint": null,
-                "class": null
+                "class": "math-question"
             },
             "answers": {
                 "values": [{
@@ -54,7 +54,7 @@
                 }],
                 "multiselect": false,
                 "render_type": "radio",
-                "class": null,
+                "class": "math-answers",
                 "correct_answers": [2]
             },
             "meta": {
@@ -65,7 +65,7 @@
             "question": {
                 "value": "What is 5 + 5?",
                 "hint": null,
-                "class": null
+                "class": "math-question"
             },
             "answers": {
                 "values": [{
@@ -83,7 +83,7 @@
                 }],
                 "multiselect": false,
                 "render_type": "radio",
-                "class": null,
+                "class": "math-answers",
                 "correct_answers": [3]
             },
             "meta": {
@@ -93,18 +93,18 @@
     ],
     "results": {
         "heading": {
-            "class": null
+            "class": "math-results-heading"
         },
         "retry": {
             "value": "Retry",
             "enabled": true,
-            "class": null
+            "class": "math-results-retry"
         },
         "link": {
             "enabled": true,
             "value": "Click to go back",
             "url": "./",
-            "class": null
+            "class": "math-results-link"
         }
     }
 }

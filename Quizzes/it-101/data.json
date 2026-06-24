@@ -1,0 +1,110 @@
+{
+    "custom_styling": {
+        "enabled": true,
+        "endpoint": "it_style.css"
+    },
+    "meta":{
+        "name": "it-101",
+        "content": {
+            "timer": {
+                "enabled": true,
+                "class": "it-timer"
+            },
+            "pagination":{
+                "enabled": false,
+                "type": "nummerated",
+                "class": "it-pagination"
+            },
+            "multiquestion": {
+                "enabled": true,
+                "skippable": true,
+                "backtrackable": true
+            }
+        },
+        "data": {
+            "score": { 
+                "enabled": true
+            },
+            "weight": {
+                "enabled": false,
+                "axes": null
+            }
+        }
+    },
+    "questions": [
+        {
+            "question": {
+                "value": "What is the complexity of binary search in the worst case?",
+                "hint": null,
+                "class": "it-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"O(1)",
+                    "axes": null
+                },{
+                    "value":"O(n)",
+                    "axes": null
+                },{
+                    "value":"O(log n)",
+                    "axes": null
+                },{
+                    "value":"O(n log n)",
+                    "axes": null
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "it-answers",
+                "correct_answers": [2]
+            },
+            "meta": {
+                "type": "boolean"
+            }
+        },
+        {
+            "question": {
+                "value": "Which HTTP status code represents 'Internal Server Error'?",
+                "hint": null,
+                "class": "it-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"400",
+                    "axes": null
+                },{
+                    "value":"404",
+                    "axes": null
+                },{
+                    "value":"500",
+                    "axes": null
+                },{
+                    "value":"502",
+                    "axes": null
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "it-answers",
+                "correct_answers": [2]
+            },
+            "meta": {
+                "type": "boolean"
+            }
+        }
+    ],
+    "results": {
+        "heading": {
+            "class": "it-results-heading"
+        },
+        "retry": {
+            "value": "Re-run Script",
+            "enabled": true,
+            "class": "it-results-retry"
+        },
+        "link": {
+            "enabled": true,
+            "value": "Exit Terminal",
+            "url": "./",
+            "class": "it-results-link"
+        }
+    }
+}

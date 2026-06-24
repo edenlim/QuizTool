@@ -1,0 +1,140 @@
+{
+    "custom_styling": {
+        "enabled": true,
+        "endpoint": "space_style.css"
+    },
+    "meta":{
+        "name": "space-exploration-101",
+        "content": {
+            "timer": {
+                "enabled": true,
+                "class": "space-timer"
+            },
+            "pagination":{
+                "enabled": true,
+                "type": "nummerated",
+                "class": "space-pagination"
+            },
+            "multiquestion": {
+                "enabled": false,
+                "skippable": true,
+                "backtrackable": true
+            }
+        },
+        "data": {
+            "score": { 
+                "enabled": false
+            },
+            "weight": {
+                "enabled": true,
+                "axes": [{
+                    "value": "Commander",
+                    "content": "Mission Commander Profile Activated.",
+                    "url": "./Redirects/commander.html",
+                    "button_value": "Establish Commander Uplink"
+                },{
+                    "value": "Engineer",
+                    "content": "Systems Engineer Profile Activated.",
+                    "url": "./Redirects/engineer.html",
+                    "button_value": "Establish Engineer Uplink"
+                },{
+                    "value": "Scientist",
+                    "content": "Astrobiologist / Astrophysicist Profile Activated.",
+                    "url": "./Redirects/scientist.html",
+                    "button_value": "Establish Scientist Uplink"
+                }]
+            }
+        }
+    },
+    "questions": [
+        {
+            "question": {
+                "value": "An anomalous electromagnetic signature is detected nearby. What is your primary response directive?",
+                "hint": null,
+                "class": "space-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"Order crew to yellow alert and establish secure communications",
+                    "axes": [{
+                        "axis": 0,
+                        "weight": 3
+                    }]
+                },{
+                    "value":"Route auxiliary power to magnetic deflectors and shields",
+                    "axes": [{
+                        "axis": 1,
+                        "weight": 3
+                    }]
+                },{
+                    "value":"Deploy science sensor probes to record spectral frequency data",
+                    "axes": [{
+                        "axis": 2,
+                        "weight": 3
+                    }]
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "space-answers-cyber",
+                "correct_answers": true
+            },
+            "meta": {
+                "type": "weighted"
+            }
+        },
+        {
+            "question": {
+                "value": "A severe geomagnetic solar storm impacts the ship. Which sector receives power priority?",
+                "hint": null,
+                "class": "space-question"
+            },
+            "answers": {
+                "values": [{
+                    "value":"Command deck and crew life support evacuation routes",
+                    "axes": [{
+                        "axis": 0,
+                        "weight": 3
+                    }]
+                },{
+                    "value":"Main engines, thrusters, and containment fields",
+                    "axes": [{
+                        "axis": 1,
+                        "weight": 3
+                    }]
+                },{
+                    "value":"Science labs and telemetry data storage banks",
+                    "axes": [{
+                        "axis": 2,
+                        "weight": 3
+                    }]
+                }],
+                "multiselect": false,
+                "render_type": "radio",
+                "class": "space-answers-cyber",
+                "correct_answers": true
+            },
+            "meta": {
+                "type": "weighted"
+            }
+        }
+    ],
+    "results": {
+        "heading": {
+            "class": "space-results-heading"
+        },
+        "retry": {
+            "value": "Initialize Telemetry Reset",
+            "enabled": true,
+            "class": "space-results-retry"
+        },
+        "link": {
+            "enabled": true,
+            "value": "Orbit Control",
+            "url": "./",
+            "class": "space-results-link"
+        },
+        "weighted_redirect": {
+            "enabled": true
+        }
+    }
+}
